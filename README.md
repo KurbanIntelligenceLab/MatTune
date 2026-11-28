@@ -58,8 +58,21 @@ Verification checks artifact integrity, reconstructs numerical summaries, and re
 | `docs/` | Quickstart and reproducibility instructions |
 | `development/` | Ignored local inputs, checkpoints and working files |
 
-See the [quickstart](docs/quickstart.md), [reproducibility guide](docs/reproducibility.md), and [results guide](results/README.md). Machine-readable experiment mappings are available in [results/index.json](results/index.json). Software citation metadata is in [CITATION.cff](CITATION.cff).
+See the [quickstart](docs/quickstart.md), [reproducibility guide](docs/reproducibility.md), and [results guide](results/README.md). Machine-readable experiment mappings are available in [results/index.json](results/index.json).
 
 Tests and verification run manually. To run the public tests, install development dependencies with `uv sync --locked --extra crystal`, then use `uv run --no-sync pytest`.
+
+## Citation
+
+If you use this software, please cite MatTune:
+
+```bibtex
+@misc{mattune,
+  author = {Polat, Can and Kurban, Mustafa and Serpedin, Erchin and Kurban, Hasan},
+  title = {MatTune},
+  note = {Software, version 0.1.0},
+  url = {https://github.com/KurbanIntelligenceLab/MatTune}
+}
+```
 
 Licensed under the [MIT License](LICENSE).

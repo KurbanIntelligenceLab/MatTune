@@ -32,7 +32,7 @@ exclude = ["development", "data", ".git", ".venv", "**/__pycache__", "**/._*", "
 packages = ["src/mattune"]
 
 [tool.hatch.build.targets.sdist]
-only-include = ["src/mattune", "results", "experiments", "configs", "docs", "tests", "CITATION.cff", "LICENSE", "README.md", "pyproject.toml", "uv.lock", ".gitignore"]
+only-include = ["src/mattune", "results", "experiments", "configs", "docs", "tests", "LICENSE", "README.md", "pyproject.toml", "uv.lock", ".gitignore"]
 
 [tool.ruff]
 line-length = 100
