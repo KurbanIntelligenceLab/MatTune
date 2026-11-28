@@ -26,13 +26,13 @@ uv run --no-sync mattune generate \
   --target 3 --attempts 64 --device cuda --output development/candidates.json
 ```
 
-Training expects `mp20_train.csv`; held-out evaluation also uses `mp20_val.csv`. Use the same MP-20 splits and preprocessing recorded in `results/materials_inputs.json`. Repeat training with seeds 1 and 2 for the three-seed protocol. Generation applies single-count correction followed by the paired fallback; `--without-correction`, `--single-only` and `--ceiling` select the corresponding controls or a maximum-density request.
+Training expects `mp20_train.csv`; held-out evaluation also uses `mp20_val.csv`. Use the same MP-20 splits and preprocessing recorded in `results/density_control/materials_inputs.json`. Repeat training with seeds 1 and 2 for the three-seed protocol. Generation applies single-count correction followed by the paired fallback; `--without-correction`, `--single-only` and `--ceiling` select the corresponding controls or a maximum-density request.
 
 Correct existing proposals without resampling:
 
 ```sh
 uv run --no-sync mattune correct \
-  --input results/revision/paired-counts/replicate-s0-t3-off.json.gz \
+  --input results/count_correction/replicate-s0-t3-off.json.gz \
   --target 3 --output development/corrected.json
 ```
 
@@ -40,19 +40,21 @@ uv run --no-sync mattune correct \
 
 ```sh
 uv run --no-sync mattune verify --results results
-uv run --no-sync python experiments/revision/verify_code.py
-uv run --no-sync python experiments/revision/external-generators/verify.py
+uv run --no-sync python experiments/count_correction/verify.py
+uv run --no-sync python experiments/external_comparison/verify.py
 ```
 
-Verification checks artifact integrity, reconstructs numerical summaries, and replays the correction rules on saved proposals across three seeds. It does not train or sample models. The external audit checks the recorded CrystaLLM-π comparison. See [experiment instructions](experiments/revision/README.md) for protocols and data layout.
+Verification checks artifact integrity, reconstructs numerical summaries, and replays the correction rules on saved proposals across three seeds. It does not train or sample models. The external audit checks the recorded CrystaLLM-π comparison. See [experiment instructions](experiments/README.md) for protocols and data layout.
 
 ## Layout
 
 | Directory | Contents |
 |---|---|
 | `src/mattune/` | Reusable model, generation, correction, screening, projection and verification code |
-| `experiments/revision/` | Experiment runners, protocols and verification scripts |
-| `results/` | Original JSON evidence and revision JSON/JSON.gz records with integrity manifests |
+| `experiments/` | Experiment runners, protocols and verification scripts |
+| `results/` | JSON/JSON.gz evidence organized by scientific question, with one integrity manifest |
 | `development/` | Ignored local work, including manuscripts, figures, tables, inputs and checkpoints |
 
 Historical JSON records retain their original script names and hashes as provenance; executable imports now use `mattune`. The `CPT_DATA_DIR` and `CPT_RESULTS_DIR` environment variables remain accepted as fallbacks for existing local workflows. Manuscripts, PDFs, LaTeX files, figure/table scripts and model binaries are excluded from the public package.
+
+See [quickstart](docs/quickstart.md), [reproducibility](docs/reproducibility.md), and the [result index](results/index.json). Software citation metadata is in `CITATION.cff`.

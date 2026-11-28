@@ -1,0 +1,24 @@
+{
+  "sampling_seeds": [
+    361701,
+    361702,
+    361703
+  ],
+  "targets": [
+    1.5,
+    2,
+    3,
+    5,
+    6.317,
+    8,
+    10,
+    13,
+    16,
+    20
+  ],
+  "attempts": 64,
+  "model": "c-bone/CrystaLLM-pi_density",
+  "temperature": 1.0,
+  "top_k": 15,
+  "top_p": 0.95
+}

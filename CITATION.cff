@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite the MatTune software when using this implementation."
+title: "MatTune"
+type: software
+authors:
+  - family-names: Polat
+    given-names: Can
+  - family-names: Kurban
+    given-names: Mustafa
+  - family-names: Serpedin
+    given-names: Erchin
+  - family-names: Kurban
+    given-names: Hasan
+version: 0.1.0
+repository-code: "https://github.com/KurbanIntelligenceLab/MatTune"

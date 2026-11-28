@@ -67,7 +67,14 @@ def emit(name: str, payload: Mapping[str, object], *, config: Mapping[str, objec
 
 def load(name: str, results_dir: Path = RESULTS_DIR) -> dict[str, object]:
     """Read a record and check payload and configuration integrity."""
-    record = json.loads((results_dir / f"{name}.json").read_text())
+    path = results_dir / f"{name}.json"
+    if not path.exists():
+        manifest = json.loads((results_dir / "manifest.json").read_text())
+        matches = [results_dir / entry["file"] for entry in manifest["records"] if Path(entry["file"]).name == f"{name}.json" and "payload_sha256" in entry]
+        if len(matches) != 1:
+            raise ValueError(f"Expected one named record: {name}")
+        path = matches[0]
+    record = json.loads(path.read_text())
     if not isinstance(record, dict):
         raise ValueError("Record must be an object")
     actual = hashlib.sha256(canonical(record["payload"])).hexdigest()

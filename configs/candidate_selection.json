@@ -1,0 +1,132 @@
+{
+  "targets": [
+    1.5,
+    2,
+    3,
+    5,
+    6.317,
+    8,
+    10,
+    13,
+    16,
+    20
+  ],
+  "description": "Budgets and per-run seeds are retained in each checksummed record; best-of-n and hybrid use different budget grids.",
+  "recorded_configurations": {
+    "summary.json": {
+      "config": {
+        "seed_uncertainty": "sample standard deviation",
+        "target_weighting": "equal"
+      },
+      "seeds": []
+    },
+    "hybrid_selection.json": {
+      "config": {
+        "pool": 512,
+        "targets": [
+          1.5,
+          2.0,
+          3.0,
+          5.0,
+          6.317,
+          8.0,
+          10.0,
+          13.0,
+          16.0,
+          20.0
+        ],
+        "n_values": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        "checkpoint": "projected_d5.0.pt"
+      },
+      "seeds": [
+        0
+      ]
+    },
+    "best_of_n.json": {
+      "config": {
+        "pool": 1024,
+        "targets": [
+          1.5,
+          2.0,
+          3.0,
+          5.0,
+          6.317,
+          8.0,
+          10.0,
+          13.0,
+          16.0,
+          20.0
+        ],
+        "n_values": [
+          1,
+          4,
+          16,
+          64
+        ],
+        "checkpoint": "projected_d5.0.pt"
+      },
+      "seeds": [
+        0
+      ]
+    },
+    "smc_diversity.json": {
+      "config": {
+        "K": 16,
+        "sigma": 0.5,
+        "targets": [
+          1.5,
+          2.0,
+          3.0,
+          5.0,
+          6.317,
+          8.0,
+          10.0
+        ],
+        "trials": 100,
+        "checkpoint": "projected_d5.0.pt"
+      },
+      "seeds": [
+        0
+      ]
+    },
+    "smc_tuned.json": {
+      "config": {
+        "K": 16,
+        "sigmas": [
+          0.1,
+          0.2,
+          0.3,
+          0.5,
+          0.7,
+          1.0,
+          1.5,
+          2.0,
+          3.0
+        ],
+        "targets": [
+          1.5,
+          2.0,
+          3.0,
+          5.0,
+          6.317,
+          8.0,
+          10.0,
+          13.0,
+          16.0,
+          20.0
+        ],
+        "runs": 16,
+        "checkpoint": "projected_d5.0.pt"
+      },
+      "seeds": [
+        0
+      ]
+    }
+  }
+}

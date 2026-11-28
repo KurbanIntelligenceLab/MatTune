@@ -30,7 +30,7 @@ exclude = ["development", "data", ".git", ".venv", "**/__pycache__", "**/._*", "
 packages = ["src/mattune"]
 
 [tool.hatch.build.targets.sdist]
-only-include = ["src/mattune", "results", "experiments", "README.md", "pyproject.toml", "uv.lock", ".gitignore"]
+only-include = ["src/mattune", "results", "experiments", "configs", "docs", "tests", "CITATION.cff", "README.md", "pyproject.toml", "uv.lock", ".gitignore"]
 
 [tool.ruff]
 line-length = 100
@@ -45,8 +45,7 @@ ignore = ["N803", "N806", "E501", "E702", "B023", "E402", "B007"]
 "src/mattune/synthetic/task.py" = ["N815"]
 
 [tool.pytest.ini_options]
-testpaths = ["development/tests"]
-pythonpath = ["src", "development/tests"]
+testpaths = ["tests"]
 cache_dir = "development/local/.pytest_cache"
 addopts = "-q"
 

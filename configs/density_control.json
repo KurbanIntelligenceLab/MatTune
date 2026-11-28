@@ -1,0 +1,25 @@
+{
+  "training_seeds": [
+    0,
+    1,
+    2
+  ],
+  "targets": [
+    1.5,
+    2,
+    3,
+    5,
+    6.317,
+    8,
+    10,
+    13,
+    16,
+    20
+  ],
+  "attempts": 4096,
+  "batch_size": 64,
+  "training_steps": 6000,
+  "confirmation_sampling_seed": 77401,
+  "development_sampling_seed": 22201,
+  "frozen_protocol_sha256": "3c4aa60bed80c75e116648792eaf34c7d0fd11354047c8de8890ee6b68e10076"
+}
