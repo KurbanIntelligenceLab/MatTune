@@ -1,6 +1,6 @@
 # Experiments
 
-Run commands from the repository root after installing MatTune. Experiment and result folders use the same scientific categories. Shared algorithms live in `src/mattune/`; these scripts orchestrate experiments and record numerical outputs.
+Run commands from the repository root after installing MatTune. Experiment and result folders use the same scientific categories. The [results guide](../results/README.md) explains individual JSON records and filename patterns. Shared algorithms live in `src/mattune/`; these scripts orchestrate experiments and record numerical outputs.
 
 | Question | Entry points | Evidence |
 |---|---|---|

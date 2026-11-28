@@ -44,7 +44,7 @@ uv run --no-sync python experiments/count_correction/verify.py
 uv run --no-sync python experiments/external_comparison/verify.py
 ```
 
-Verification checks artifact integrity, reconstructs numerical summaries, and replays the correction rules on saved proposals across three seeds. It does not train or sample models. The external audit checks the recorded CrystaLLM-π comparison. See [experiment instructions](experiments/README.md) for protocols and data layout.
+Verification checks artifact integrity, reconstructs numerical summaries, and replays the correction rules on saved proposals across three seeds. It does not train or sample models. The external audit checks the recorded CrystaLLM-π comparison. See [experiment instructions](experiments/README.md) for reproduction commands and the [results guide](results/README.md) for the experiment represented by each JSON file family.
 
 ## Layout
 
@@ -53,10 +53,13 @@ Verification checks artifact integrity, reconstructs numerical summaries, and re
 | `src/mattune/` | Reusable model, generation, correction, screening, projection and verification code |
 | `experiments/` | Experiment runners, protocols and verification scripts |
 | `results/` | JSON/JSON.gz evidence organized by scientific question, with one integrity manifest |
-| `development/` | Ignored local work, including manuscripts, figures, tables, inputs and checkpoints |
+| `configs/` | Scientific settings and recorded protocol configurations |
+| `tests/` | Tests for projection, correction, command-line behavior and evidence integrity |
+| `docs/` | Quickstart and reproducibility instructions |
+| `development/` | Ignored local inputs, checkpoints and working files |
 
-Historical JSON records retain their original script names and hashes as provenance; executable imports now use `mattune`. The `CPT_DATA_DIR` and `CPT_RESULTS_DIR` environment variables remain accepted as fallbacks for existing local workflows. Manuscripts, PDFs, LaTeX files, figure/table scripts and model binaries are excluded from the public package.
+See the [quickstart](docs/quickstart.md), [reproducibility guide](docs/reproducibility.md), and [results guide](results/README.md). Machine-readable experiment mappings are available in [results/index.json](results/index.json). Software citation metadata is in [CITATION.cff](CITATION.cff).
 
-See [quickstart](docs/quickstart.md), [reproducibility](docs/reproducibility.md), and the [result index](results/index.json). Software citation metadata is in `CITATION.cff`.
+Tests and verification run manually. To run the public tests, install development dependencies with `uv sync --locked --extra crystal`, then use `uv run --no-sync pytest`.
 
 Licensed under the [MIT License](LICENSE).

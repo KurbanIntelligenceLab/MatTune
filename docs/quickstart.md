@@ -24,4 +24,4 @@ uv run --no-sync mattune correct \
   --target 3 --output development/corrected.json
 ```
 
-Both commands refuse an existing output file. Add `--ceiling` for a maximum-density request or `--single-only` for the single-count control. Neither the inputs nor local checkpoints are distributed. See the root README for training commands.
+Both commands refuse an existing output file. Add `--ceiling` for a maximum-density request or `--single-only` for the single-count control. Training datasets and model checkpoints are not distributed. See the root README for training commands.

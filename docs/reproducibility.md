@@ -15,3 +15,5 @@ Default experiments use three training seeds; external-model streams are explici
 The release excludes manuscript sources, response letters, PDFs, figures, figure/table scripts and model binaries. They remain local under ignored `development/`. Git ignore rules and package exclusions keep those files out of normal commits and distributions. The MatTune software is released under the [MIT License](../LICENSE).
 
 Verification and tests run manually; this package does not configure an automatic CI workflow.
+
+Historical record names, source identifiers and hashes are preserved as provenance. The `CPT_DATA_DIR` and `CPT_RESULTS_DIR` environment variables remain accepted as fallbacks for existing local workflows; new commands use the `MATTUNE_` names.
