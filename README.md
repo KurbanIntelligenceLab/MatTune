@@ -58,3 +58,5 @@ Verification checks artifact integrity, reconstructs numerical summaries, and re
 Historical JSON records retain their original script names and hashes as provenance; executable imports now use `mattune`. The `CPT_DATA_DIR` and `CPT_RESULTS_DIR` environment variables remain accepted as fallbacks for existing local workflows. Manuscripts, PDFs, LaTeX files, figure/table scripts and model binaries are excluded from the public package.
 
 See [quickstart](docs/quickstart.md), [reproducibility](docs/reproducibility.md), and the [result index](results/index.json). Software citation metadata is in `CITATION.cff`.
+
+Licensed under the [MIT License](LICENSE).

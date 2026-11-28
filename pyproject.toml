@@ -3,6 +3,8 @@ name = "mattune"
 version = "0.1.0"
 description = "Reusable density control for inverse materials design with autoregressive models"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = ["torch>=2.13", "numpy>=2.4", "scipy>=1.17", "pandas>=3.0"]
 
@@ -30,7 +32,7 @@ exclude = ["development", "data", ".git", ".venv", "**/__pycache__", "**/._*", "
 packages = ["src/mattune"]
 
 [tool.hatch.build.targets.sdist]
-only-include = ["src/mattune", "results", "experiments", "configs", "docs", "tests", "CITATION.cff", "README.md", "pyproject.toml", "uv.lock", ".gitignore"]
+only-include = ["src/mattune", "results", "experiments", "configs", "docs", "tests", "CITATION.cff", "LICENSE", "README.md", "pyproject.toml", "uv.lock", ".gitignore"]
 
 [tool.ruff]
 line-length = 100

@@ -12,4 +12,4 @@ Configs describe the frozen scientific settings. Density-control and count-corre
 
 Default experiments use three training seeds; external-model streams are explicitly distinguished. Development pools select rules, and confirmation pools evaluate the frozen rules. Verification replays saved data and does not constitute a new experiment.
 
-The release excludes manuscript sources, response letters, PDFs, figures, figure/table scripts and model binaries. They remain local under ignored `development/`. CI checks tracked files and built distributions for prohibited content. Licensing remains undecided until the project owner selects a license.
+The release excludes manuscript sources, response letters, PDFs, figures, figure/table scripts and model binaries. They remain local under ignored `development/`. CI checks tracked files and built distributions for prohibited content. The MatTune software is released under the [MIT License](../LICENSE).
