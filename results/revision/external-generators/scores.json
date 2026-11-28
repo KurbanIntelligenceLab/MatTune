@@ -1,0 +1,1182 @@
+{
+  "summary": {
+    "raw": {
+      "mean": 10.766666666666667,
+      "replicates": [
+        11.6,
+        9,
+        11.7
+      ],
+      "filled": 22
+    },
+    "pair": {
+      "mean": 27.1,
+      "replicates": [
+        28.8,
+        25.2,
+        27.3
+      ],
+      "filled": 28
+    },
+    "sites": {
+      "mean": 15.033333333333333,
+      "replicates": [
+        15.4,
+        15.3,
+        14.4
+      ],
+      "filled": 20
+    },
+    "header": {
+      "mean": 15.066666666666666,
+      "replicates": [
+        15.4,
+        15.3,
+        14.5
+      ],
+      "filled": 20
+    }
+  },
+  "groups": [
+    {
+      "target": 1.5,
+      "training_seed": 0,
+      "sampling_seed": 361701,
+      "scores": {
+        "raw": {
+          "decoded": 63,
+          "in_band": 9,
+          "passed": 3,
+          "distinct": 3,
+          "filled": 0
+        },
+        "pair": {
+          "decoded": 63,
+          "in_band": 27,
+          "passed": 23,
+          "distinct": 23,
+          "filled": 1
+        },
+        "sites": {
+          "decoded": 64,
+          "in_band": 8,
+          "passed": 4,
+          "distinct": 4,
+          "filled": 0
+        },
+        "header": {
+          "decoded": 64,
+          "in_band": 8,
+          "passed": 4,
+          "distinct": 4,
+          "filled": 0
+        }
+      },
+      "generation_seconds": 2.7783643077127635,
+      "parsing_seconds": 2.0708487411029637,
+      "scoring_seconds": 0.02275355812162161
+    },
+    {
+      "target": 10,
+      "training_seed": 0,
+      "sampling_seed": 361701,
+      "scores": {
+        "raw": {
+          "decoded": 64,
+          "in_band": 45,
+          "passed": 13,
+          "distinct": 13,
+          "filled": 1
+        },
+        "pair": {
+          "decoded": 64,
+          "in_band": 52,
+          "passed": 21,
+          "distinct": 21,
+          "filled": 1
+        },
+        "sites": {
+          "decoded": 64,
+          "in_band": 55,
+          "passed": 7,
+          "distinct": 7,
+          "filled": 1
+        },
+        "header": {
+          "decoded": 64,
+          "in_band": 55,
+          "passed": 7,
+          "distinct": 7,
+          "filled": 1
+        }
+      },
+      "generation_seconds": 1.5176685699261725,
+      "parsing_seconds": 2.3255790625698864,
+      "scoring_seconds": 0.010596844833344221
+    },
+    {
+      "target": 13,
+      "training_seed": 0,
+      "sampling_seed": 361701,
+      "scores": {
+        "raw": {
+          "decoded": 63,
+          "in_band": 32,
+          "passed": 7,
+          "distinct": 7,
+          "filled": 1
+        },
+        "pair": {
+          "decoded": 63,
+          "in_band": 39,
+          "passed": 15,
+          "distinct": 15,
+          "filled": 1
+        },
+        "sites": {
+          "decoded": 64,
+          "in_band": 50,
+          "passed": 4,
+          "distinct": 4,
+          "filled": 0
+        },
+        "header": {
+          "decoded": 64,
+          "in_band": 51,
+          "passed": 4,
+          "distinct": 4,
+          "filled": 0
+        }
+      },
+      "generation_seconds": 1.519117956981063,
+      "parsing_seconds": 3.104410713072866,
+      "scoring_seconds": 0.011535060126334429
+    },
+    {
+      "target": 16,
+      "training_seed": 0,
+      "sampling_seed": 361701,
+      "scores": {
+        "raw": {
+          "decoded": 64,
+          "in_band": 28,
+          "passed": 4,
+          "distinct": 4,
+          "filled": 0
+        },
+        "pair": {
+          "decoded": 64,
+          "in_band": 31,
+          "passed": 9,
+          "distinct": 9,
+          "filled": 1
+        },
+        "sites": {
+          "decoded": 64,
+          "in_band": 52,
+          "passed": 1,
+          "distinct": 1,
+          "filled": 0
+        },
+        "header": {
+          "decoded": 64,
+          "in_band": 51,
+          "passed": 1,
+          "distinct": 1,
+          "filled": 0
+        }
+      },
+      "generation_seconds": 1.9330049050040543,
+      "parsing_seconds": 3.314890285022557,
+      "scoring_seconds": 0.008963435888290405
+    },
+    {
+      "target": 2,
+      "training_seed": 0,
+      "sampling_seed": 361701,
+      "scores": {
+        "raw": {
+          "decoded": 63,
+          "in_band": 14,
+          "passed": 6,
+          "distinct": 6,
+          "filled": 1
+        },
+        "pair": {
+          "decoded": 63,
+          "in_band": 36,
+          "passed": 31,
+          "distinct": 31,
+          "filled": 1
+        },
+        "sites": {
+          "decoded": 64,
+          "in_band": 26,
+          "passed": 22,
+          "distinct": 22,
+          "filled": 1
+        },
+        "header": {
+          "decoded": 64,
+          "in_band": 26,
+          "passed": 22,
+          "distinct": 22,
+          "filled": 1
+        }
+      },
+      "generation_seconds": 1.909167047124356,
+      "parsing_seconds": 1.7142423731274903,
+      "scoring_seconds": 0.007257930934429169
+    },
+    {
+      "target": 20,
+      "training_seed": 0,
+      "sampling_seed": 361701,
+      "scores": {
+        "raw": {
+          "decoded": 64,
+          "in_band": 22,
+          "passed": 0,
+          "distinct": 0,
+          "filled": 0
+        },
+        "pair": {
+          "decoded": 64,
+          "in_band": 25,
+          "passed": 3,
+          "distinct": 3,
+          "filled": 0
+        },
+        "sites": {
+          "decoded": 64,
+          "in_band": 58,
+          "passed": 0,
+          "distinct": 0,
+          "filled": 0
+        },
+        "header": {
+          "decoded": 64,
+          "in_band": 58,
+          "passed": 0,
+          "distinct": 0,
+          "filled": 0
+        }
+      },
+      "generation_seconds": 1.2415531552396715,
+      "parsing_seconds": 2.2699299450032413,
+      "scoring_seconds": 0.005911668762564659
+    },
+    {
+      "target": 3,
+      "training_seed": 0,
+      "sampling_seed": 361701,
+      "scores": {
+        "raw": {
+          "decoded": 64,
+          "in_band": 22,
+          "passed": 17,
+          "distinct": 17,
+          "filled": 1
+        },
+        "pair": {
+          "decoded": 64,
+          "in_band": 52,
+          "passed": 50,
+          "distinct": 50,
+          "filled": 1
+        },
+        "sites": {
+          "decoded": 64,
+          "in_band": 36,
+          "passed": 30,
+          "distinct": 30,
+          "filled": 1
+        },
+        "header": {
+          "decoded": 64,
+          "in_band": 36,
+          "passed": 30,
+          "distinct": 30,
+          "filled": 1
+        }
+      },
+      "generation_seconds": 2.061079551000148,
+      "parsing_seconds": 1.3414416811428964,
+      "scoring_seconds": 0.008675138000398874
+    },
+    {
+      "target": 5,
+      "training_seed": 0,
+      "sampling_seed": 361701,
+      "scores": {
+        "raw": {
+          "decoded": 64,
+          "in_band": 27,
+          "passed": 22,
+          "distinct": 22,
+          "filled": 1
+        },
+        "pair": {
+          "decoded": 64,
+          "in_band": 54,
+          "passed": 52,
+          "distinct": 52,
+          "filled": 1
+        },
+        "sites": {
+          "decoded": 64,
+          "in_band": 43,
+          "passed": 40,
+          "distinct": 40,
+          "filled": 1
+        },
+        "header": {
+          "decoded": 64,
+          "in_band": 43,
+          "passed": 40,
+          "distinct": 40,
+          "filled": 1
+        }
+      },
+      "generation_seconds": 1.7378143044188619,
+      "parsing_seconds": 1.5437508984468877,
+      "scoring_seconds": 0.009161493740975857
+    },
+    {
+      "target": 6.317,
+      "training_seed": 0,
+      "sampling_seed": 361701,
+      "scores": {
+        "raw": {
+          "decoded": 63,
+          "in_band": 36,
+          "passed": 27,
+          "distinct": 27,
+          "filled": 1
+        },
+        "pair": {
+          "decoded": 63,
+          "in_band": 56,
+          "passed": 48,
+          "distinct": 48,
+          "filled": 1
+        },
+        "sites": {
+          "decoded": 64,
+          "in_band": 47,
+          "passed": 29,
+          "distinct": 29,
+          "filled": 1
+        },
+        "header": {
+          "decoded": 64,
+          "in_band": 47,
+          "passed": 29,
+          "distinct": 29,
+          "filled": 1
+        }
+      },
+      "generation_seconds": 1.836002490017563,
+      "parsing_seconds": 2.2757762279361486,
+      "scoring_seconds": 0.00958653213456273
+    },
+    {
+      "target": 8,
+      "training_seed": 0,
+      "sampling_seed": 361701,
+      "scores": {
+        "raw": {
+          "decoded": 64,
+          "in_band": 38,
+          "passed": 19,
+          "distinct": 17,
+          "filled": 1
+        },
+        "pair": {
+          "decoded": 64,
+          "in_band": 49,
+          "passed": 38,
+          "distinct": 36,
+          "filled": 1
+        },
+        "sites": {
+          "decoded": 64,
+          "in_band": 53,
+          "passed": 18,
+          "distinct": 17,
+          "filled": 1
+        },
+        "header": {
+          "decoded": 64,
+          "in_band": 53,
+          "passed": 18,
+          "distinct": 17,
+          "filled": 1
+        }
+      },
+      "generation_seconds": 1.527612740173936,
+      "parsing_seconds": 3.572545719332993,
+      "scoring_seconds": 0.00901812082156539
+    },
+    {
+      "target": 1.5,
+      "training_seed": 1,
+      "sampling_seed": 361702,
+      "scores": {
+        "raw": {
+          "decoded": 63,
+          "in_band": 9,
+          "passed": 3,
+          "distinct": 3,
+          "filled": 0
+        },
+        "pair": {
+          "decoded": 63,
+          "in_band": 28,
+          "passed": 23,
+          "distinct": 23,
+          "filled": 1
+        },
+        "sites": {
+          "decoded": 64,
+          "in_band": 18,
+          "passed": 14,
+          "distinct": 14,
+          "filled": 1
+        },
+        "header": {
+          "decoded": 64,
+          "in_band": 18,
+          "passed": 14,
+          "distinct": 14,
+          "filled": 1
+        }
+      },
+      "generation_seconds": 1.7054023551754653,
+      "parsing_seconds": 1.1145311021246016,
+      "scoring_seconds": 0.007002484984695911
+    },
+    {
+      "target": 10,
+      "training_seed": 1,
+      "sampling_seed": 361702,
+      "scores": {
+        "raw": {
+          "decoded": 64,
+          "in_band": 32,
+          "passed": 11,
+          "distinct": 11,
+          "filled": 1
+        },
+        "pair": {
+          "decoded": 64,
+          "in_band": 40,
+          "passed": 23,
+          "distinct": 23,
+          "filled": 1
+        },
+        "sites": {
+          "decoded": 64,
+          "in_band": 54,
+          "passed": 12,
+          "distinct": 12,
+          "filled": 1
+        },
+        "header": {
+          "decoded": 64,
+          "in_band": 54,
+          "passed": 12,
+          "distinct": 12,
+          "filled": 1
+        }
+      },
+      "generation_seconds": 2.049996292218566,
+      "parsing_seconds": 2.5189872551709414,
+      "scoring_seconds": 0.011258082929998636
+    },
+    {
+      "target": 13,
+      "training_seed": 1,
+      "sampling_seed": 361702,
+      "scores": {
+        "raw": {
+          "decoded": 63,
+          "in_band": 35,
+          "passed": 5,
+          "distinct": 5,
+          "filled": 1
+        },
+        "pair": {
+          "decoded": 63,
+          "in_band": 40,
+          "passed": 11,
+          "distinct": 11,
+          "filled": 1
+        },
+        "sites": {
+          "decoded": 64,
+          "in_band": 39,
+          "passed": 5,
+          "distinct": 5,
+          "filled": 1
+        },
+        "header": {
+          "decoded": 64,
+          "in_band": 39,
+          "passed": 5,
+          "distinct": 5,
+          "filled": 1
+        }
+      },
+      "generation_seconds": 1.5205124760977924,
+      "parsing_seconds": 3.001851957757026,
+      "scoring_seconds": 0.009946696925908327
+    },
+    {
+      "target": 16,
+      "training_seed": 1,
+      "sampling_seed": 361702,
+      "scores": {
+        "raw": {
+          "decoded": 64,
+          "in_band": 29,
+          "passed": 3,
+          "distinct": 3,
+          "filled": 0
+        },
+        "pair": {
+          "decoded": 64,
+          "in_band": 31,
+          "passed": 8,
+          "distinct": 8,
+          "filled": 1
+        },
+        "sites": {
+          "decoded": 64,
+          "in_band": 47,
+          "passed": 3,
+          "distinct": 3,
+          "filled": 0
+        },
+        "header": {
+          "decoded": 64,
+          "in_band": 47,
+          "passed": 3,
+          "distinct": 3,
+          "filled": 0
+        }
+      },
+      "generation_seconds": 1.5263515999540687,
+      "parsing_seconds": 4.5256755743175745,
+      "scoring_seconds": 0.00914130499586463
+    },
+    {
+      "target": 2,
+      "training_seed": 1,
+      "sampling_seed": 361702,
+      "scores": {
+        "raw": {
+          "decoded": 64,
+          "in_band": 11,
+          "passed": 8,
+          "distinct": 7,
+          "filled": 1
+        },
+        "pair": {
+          "decoded": 64,
+          "in_band": 26,
+          "passed": 24,
+          "distinct": 23,
+          "filled": 1
+        },
+        "sites": {
+          "decoded": 64,
+          "in_band": 19,
+          "passed": 15,
+          "distinct": 14,
+          "filled": 1
+        },
+        "header": {
+          "decoded": 64,
+          "in_band": 19,
+          "passed": 15,
+          "distinct": 14,
+          "filled": 1
+        }
+      },
+      "generation_seconds": 1.5441012792289257,
+      "parsing_seconds": 1.6828736681491137,
+      "scoring_seconds": 0.007325439248234034
+    },
+    {
+      "target": 20,
+      "training_seed": 1,
+      "sampling_seed": 361702,
+      "scores": {
+        "raw": {
+          "decoded": 63,
+          "in_band": 17,
+          "passed": 0,
+          "distinct": 0,
+          "filled": 0
+        },
+        "pair": {
+          "decoded": 63,
+          "in_band": 18,
+          "passed": 1,
+          "distinct": 1,
+          "filled": 0
+        },
+        "sites": {
+          "decoded": 64,
+          "in_band": 56,
+          "passed": 0,
+          "distinct": 0,
+          "filled": 0
+        },
+        "header": {
+          "decoded": 64,
+          "in_band": 56,
+          "passed": 0,
+          "distinct": 0,
+          "filled": 0
+        }
+      },
+      "generation_seconds": 1.3265776950865984,
+      "parsing_seconds": 2.1179870567284524,
+      "scoring_seconds": 0.004742052871733904
+    },
+    {
+      "target": 3,
+      "training_seed": 1,
+      "sampling_seed": 361702,
+      "scores": {
+        "raw": {
+          "decoded": 64,
+          "in_band": 17,
+          "passed": 15,
+          "distinct": 15,
+          "filled": 1
+        },
+        "pair": {
+          "decoded": 64,
+          "in_band": 44,
+          "passed": 42,
+          "distinct": 42,
+          "filled": 1
+        },
+        "sites": {
+          "decoded": 64,
+          "in_band": 27,
+          "passed": 24,
+          "distinct": 24,
+          "filled": 1
+        },
+        "header": {
+          "decoded": 64,
+          "in_band": 27,
+          "passed": 24,
+          "distinct": 24,
+          "filled": 1
+        }
+      },
+      "generation_seconds": 1.7439322932623327,
+      "parsing_seconds": 1.4194923369213939,
+      "scoring_seconds": 0.008793682791292667
+    },
+    {
+      "target": 5,
+      "training_seed": 1,
+      "sampling_seed": 361702,
+      "scores": {
+        "raw": {
+          "decoded": 64,
+          "in_band": 21,
+          "passed": 12,
+          "distinct": 12,
+          "filled": 1
+        },
+        "pair": {
+          "decoded": 64,
+          "in_band": 54,
+          "passed": 49,
+          "distinct": 48,
+          "filled": 1
+        },
+        "sites": {
+          "decoded": 64,
+          "in_band": 38,
+          "passed": 26,
+          "distinct": 26,
+          "filled": 1
+        },
+        "header": {
+          "decoded": 64,
+          "in_band": 38,
+          "passed": 26,
+          "distinct": 26,
+          "filled": 1
+        }
+      },
+      "generation_seconds": 1.742378753144294,
+      "parsing_seconds": 2.2596098999492824,
+      "scoring_seconds": 0.009690920356661081
+    },
+    {
+      "target": 6.317,
+      "training_seed": 1,
+      "sampling_seed": 361702,
+      "scores": {
+        "raw": {
+          "decoded": 63,
+          "in_band": 27,
+          "passed": 20,
+          "distinct": 20,
+          "filled": 1
+        },
+        "pair": {
+          "decoded": 63,
+          "in_band": 48,
+          "passed": 42,
+          "distinct": 42,
+          "filled": 1
+        },
+        "sites": {
+          "decoded": 64,
+          "in_band": 45,
+          "passed": 32,
+          "distinct": 32,
+          "filled": 1
+        },
+        "header": {
+          "decoded": 64,
+          "in_band": 45,
+          "passed": 32,
+          "distinct": 32,
+          "filled": 1
+        }
+      },
+      "generation_seconds": 1.7388335498981178,
+      "parsing_seconds": 3.306445746216923,
+      "scoring_seconds": 0.010804450139403343
+    },
+    {
+      "target": 8,
+      "training_seed": 1,
+      "sampling_seed": 361702,
+      "scores": {
+        "raw": {
+          "decoded": 63,
+          "in_band": 40,
+          "passed": 14,
+          "distinct": 14,
+          "filled": 1
+        },
+        "pair": {
+          "decoded": 63,
+          "in_band": 54,
+          "passed": 31,
+          "distinct": 31,
+          "filled": 1
+        },
+        "sites": {
+          "decoded": 64,
+          "in_band": 52,
+          "passed": 23,
+          "distinct": 23,
+          "filled": 1
+        },
+        "header": {
+          "decoded": 64,
+          "in_band": 52,
+          "passed": 23,
+          "distinct": 23,
+          "filled": 1
+        }
+      },
+      "generation_seconds": 1.525182279292494,
+      "parsing_seconds": 2.1300720870494843,
+      "scoring_seconds": 0.008187029045075178
+    },
+    {
+      "target": 1.5,
+      "training_seed": 2,
+      "sampling_seed": 361703,
+      "scores": {
+        "raw": {
+          "decoded": 63,
+          "in_band": 13,
+          "passed": 5,
+          "distinct": 5,
+          "filled": 1
+        },
+        "pair": {
+          "decoded": 63,
+          "in_band": 30,
+          "passed": 23,
+          "distinct": 22,
+          "filled": 1
+        },
+        "sites": {
+          "decoded": 64,
+          "in_band": 10,
+          "passed": 5,
+          "distinct": 4,
+          "filled": 0
+        },
+        "header": {
+          "decoded": 64,
+          "in_band": 10,
+          "passed": 5,
+          "distinct": 4,
+          "filled": 0
+        }
+      },
+      "generation_seconds": 2.4139311108738184,
+      "parsing_seconds": 2.123748837970197,
+      "scoring_seconds": 0.005441654939204454
+    },
+    {
+      "target": 10,
+      "training_seed": 2,
+      "sampling_seed": 361703,
+      "scores": {
+        "raw": {
+          "decoded": 64,
+          "in_band": 37,
+          "passed": 9,
+          "distinct": 9,
+          "filled": 1
+        },
+        "pair": {
+          "decoded": 64,
+          "in_band": 46,
+          "passed": 19,
+          "distinct": 19,
+          "filled": 1
+        },
+        "sites": {
+          "decoded": 64,
+          "in_band": 51,
+          "passed": 8,
+          "distinct": 8,
+          "filled": 1
+        },
+        "header": {
+          "decoded": 64,
+          "in_band": 51,
+          "passed": 8,
+          "distinct": 8,
+          "filled": 1
+        }
+      },
+      "generation_seconds": 1.6227437281049788,
+      "parsing_seconds": 2.1164673659950495,
+      "scoring_seconds": 0.010746088810265064
+    },
+    {
+      "target": 13,
+      "training_seed": 2,
+      "sampling_seed": 361703,
+      "scores": {
+        "raw": {
+          "decoded": 64,
+          "in_band": 35,
+          "passed": 6,
+          "distinct": 5,
+          "filled": 1
+        },
+        "pair": {
+          "decoded": 64,
+          "in_band": 42,
+          "passed": 13,
+          "distinct": 12,
+          "filled": 1
+        },
+        "sites": {
+          "decoded": 64,
+          "in_band": 47,
+          "passed": 2,
+          "distinct": 2,
+          "filled": 0
+        },
+        "header": {
+          "decoded": 64,
+          "in_band": 47,
+          "passed": 2,
+          "distinct": 2,
+          "filled": 0
+        }
+      },
+      "generation_seconds": 2.1907653561793268,
+      "parsing_seconds": 3.1678539901040494,
+      "scoring_seconds": 0.011302136816084385
+    },
+    {
+      "target": 16,
+      "training_seed": 2,
+      "sampling_seed": 361703,
+      "scores": {
+        "raw": {
+          "decoded": 63,
+          "in_band": 30,
+          "passed": 4,
+          "distinct": 4,
+          "filled": 0
+        },
+        "pair": {
+          "decoded": 63,
+          "in_band": 34,
+          "passed": 12,
+          "distinct": 11,
+          "filled": 1
+        },
+        "sites": {
+          "decoded": 63,
+          "in_band": 47,
+          "passed": 4,
+          "distinct": 4,
+          "filled": 0
+        },
+        "header": {
+          "decoded": 63,
+          "in_band": 47,
+          "passed": 4,
+          "distinct": 4,
+          "filled": 0
+        }
+      },
+      "generation_seconds": 1.5387686430476606,
+      "parsing_seconds": 4.094489324837923,
+      "scoring_seconds": 0.008013950195163488
+    },
+    {
+      "target": 2,
+      "training_seed": 2,
+      "sampling_seed": 361703,
+      "scores": {
+        "raw": {
+          "decoded": 64,
+          "in_band": 15,
+          "passed": 6,
+          "distinct": 5,
+          "filled": 1
+        },
+        "pair": {
+          "decoded": 64,
+          "in_band": 35,
+          "passed": 28,
+          "distinct": 27,
+          "filled": 1
+        },
+        "sites": {
+          "decoded": 64,
+          "in_band": 20,
+          "passed": 16,
+          "distinct": 16,
+          "filled": 1
+        },
+        "header": {
+          "decoded": 64,
+          "in_band": 20,
+          "passed": 16,
+          "distinct": 16,
+          "filled": 1
+        }
+      },
+      "generation_seconds": 2.784515757113695,
+      "parsing_seconds": 1.5470225377939641,
+      "scoring_seconds": 0.007920772768557072
+    },
+    {
+      "target": 20,
+      "training_seed": 2,
+      "sampling_seed": 361703,
+      "scores": {
+        "raw": {
+          "decoded": 64,
+          "in_band": 24,
+          "passed": 2,
+          "distinct": 2,
+          "filled": 0
+        },
+        "pair": {
+          "decoded": 64,
+          "in_band": 28,
+          "passed": 6,
+          "distinct": 6,
+          "filled": 1
+        },
+        "sites": {
+          "decoded": 64,
+          "in_band": 52,
+          "passed": 1,
+          "distinct": 1,
+          "filled": 0
+        },
+        "header": {
+          "decoded": 64,
+          "in_band": 52,
+          "passed": 1,
+          "distinct": 1,
+          "filled": 0
+        }
+      },
+      "generation_seconds": 1.338625670876354,
+      "parsing_seconds": 2.363622527103871,
+      "scoring_seconds": 0.005304254125803709
+    },
+    {
+      "target": 3,
+      "training_seed": 2,
+      "sampling_seed": 361703,
+      "scores": {
+        "raw": {
+          "decoded": 64,
+          "in_band": 28,
+          "passed": 21,
+          "distinct": 21,
+          "filled": 1
+        },
+        "pair": {
+          "decoded": 64,
+          "in_band": 52,
+          "passed": 49,
+          "distinct": 49,
+          "filled": 1
+        },
+        "sites": {
+          "decoded": 64,
+          "in_band": 29,
+          "passed": 24,
+          "distinct": 24,
+          "filled": 1
+        },
+        "header": {
+          "decoded": 64,
+          "in_band": 30,
+          "passed": 25,
+          "distinct": 25,
+          "filled": 1
+        }
+      },
+      "generation_seconds": 1.560836325865239,
+      "parsing_seconds": 3.1614865232259035,
+      "scoring_seconds": 0.008707529865205288
+    },
+    {
+      "target": 5,
+      "training_seed": 2,
+      "sampling_seed": 361703,
+      "scores": {
+        "raw": {
+          "decoded": 64,
+          "in_band": 29,
+          "passed": 22,
+          "distinct": 22,
+          "filled": 1
+        },
+        "pair": {
+          "decoded": 64,
+          "in_band": 53,
+          "passed": 47,
+          "distinct": 47,
+          "filled": 1
+        },
+        "sites": {
+          "decoded": 64,
+          "in_band": 46,
+          "passed": 38,
+          "distinct": 38,
+          "filled": 1
+        },
+        "header": {
+          "decoded": 64,
+          "in_band": 46,
+          "passed": 38,
+          "distinct": 38,
+          "filled": 1
+        }
+      },
+      "generation_seconds": 1.5404878430999815,
+      "parsing_seconds": 1.5872890539467335,
+      "scoring_seconds": 0.008949218783527613
+    },
+    {
+      "target": 6.317,
+      "training_seed": 2,
+      "sampling_seed": 361703,
+      "scores": {
+        "raw": {
+          "decoded": 64,
+          "in_band": 34,
+          "passed": 25,
+          "distinct": 25,
+          "filled": 1
+        },
+        "pair": {
+          "decoded": 64,
+          "in_band": 54,
+          "passed": 47,
+          "distinct": 47,
+          "filled": 1
+        },
+        "sites": {
+          "decoded": 64,
+          "in_band": 50,
+          "passed": 24,
+          "distinct": 24,
+          "filled": 1
+        },
+        "header": {
+          "decoded": 64,
+          "in_band": 50,
+          "passed": 24,
+          "distinct": 24,
+          "filled": 1
+        }
+      },
+      "generation_seconds": 1.7568512870930135,
+      "parsing_seconds": 4.333816966041923,
+      "scoring_seconds": 0.010018412955105305
+    },
+    {
+      "target": 8,
+      "training_seed": 2,
+      "sampling_seed": 361703,
+      "scores": {
+        "raw": {
+          "decoded": 63,
+          "in_band": 38,
+          "passed": 19,
+          "distinct": 19,
+          "filled": 1
+        },
+        "pair": {
+          "decoded": 63,
+          "in_band": 49,
+          "passed": 34,
+          "distinct": 33,
+          "filled": 1
+        },
+        "sites": {
+          "decoded": 64,
+          "in_band": 54,
+          "passed": 23,
+          "distinct": 23,
+          "filled": 1
+        },
+        "header": {
+          "decoded": 64,
+          "in_band": 54,
+          "passed": 23,
+          "distinct": 23,
+          "filled": 1
+        }
+      },
+      "generation_seconds": 1.5439272979274392,
+      "parsing_seconds": 1.4538960899226367,
+      "scoring_seconds": 0.010604498907923698
+    }
+  ]
+}
