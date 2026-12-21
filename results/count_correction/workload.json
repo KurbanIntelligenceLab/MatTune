@@ -1,0 +1,33 @@
+{
+  "source_sha256": "9ade8ed0ce1319ed458d233fba0350fe1108fe999ecb50798810c76a94b1bb94",
+  "counts": {
+    "MatTune": {
+      "single": {
+        "alternatives": 29026,
+        "chemistry_requests": 2775
+      },
+      "paired": {
+        "alternatives": 70029,
+        "chemistry_requests": 4819
+      },
+      "total": {
+        "alternatives": 99055,
+        "chemistry_requests": 7594
+      }
+    },
+    "CrystaLLM-π": {
+      "single": {
+        "alternatives": 57785,
+        "chemistry_requests": 12815
+      },
+      "paired": {
+        "alternatives": 132931,
+        "chemistry_requests": 19367
+      },
+      "total": {
+        "alternatives": 190716,
+        "chemistry_requests": 32182
+      }
+    }
+  }
+}

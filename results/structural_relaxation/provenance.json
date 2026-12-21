@@ -1,0 +1,44 @@
+{
+  "sources": {
+    "MatTune starts": {
+      "sha256": "edcb69b55168c1f84f0d62981e7c4c9e6b185e8f85ce0791a02e4006e7ee1d7e",
+      "commit": "6746d905ef5593bb293f70b3ddf3b81a0610b821"
+    },
+    "CrystaLLM-π starts": {
+      "sha256": "8ae5ac775e6c7b25d6d80d54a4e8902f2e207181d81582593316cf7db4ccf5d0",
+      "commit": "ac3d6f523d0fb8d29ec1b5ccdef90be49b3121b7"
+    },
+    "MatTune endpoints": {
+      "sha256": "6f7c3039cf2a9ff126d3e4eb539219591155406d89582ebe44bb4d1720dd0387",
+      "commit": "6746d905ef5593bb293f70b3ddf3b81a0610b821"
+    },
+    "CrystaLLM-π endpoints": {
+      "sha256": "73ebecf66ea8ff04a45712b4139944f7884314bb7ad9aa4920d6816fe36b1c09",
+      "commit": "ac3d6f523d0fb8d29ec1b5ccdef90be49b3121b7"
+    },
+    "transfer choices pilot": {
+      "sha256": "d11a377d1a138798fae303e4f7da1a7d110b3e49255827110edd588ced6c85ea",
+      "commit": "ac8dd33e141836ad95864351e217ddea4f91bc31"
+    },
+    "transfer choices replication": {
+      "sha256": "7b2401530c9b504d41db37d61f7cd6059e8c7592a6a22987a3a2adc6cbdcf372",
+      "commit": "ac8dd33e141836ad95864351e217ddea4f91bc31"
+    },
+    "transfer endpoints": {
+      "sha256": "95dcb4d813028616449d63ca26d59c487b20bbd1a45adcfe7cc5f4fbb0bac730",
+      "commit": "ac8dd33e141836ad95864351e217ddea4f91bc31"
+    }
+  },
+  "checkpoint_sha256": "d14ab7c0f093efe64b60a7bcd540bca10e74fb7f46c86108a079af60524659d1",
+  "model_sha256": "818dbd975187b2df03eb56d0c4f28fdd3bd05aa97758b2c530be80b72cfdc335",
+  "packages": {
+    "ase": "3.29.0",
+    "numpy": "2.5.3",
+    "torch": "2.15.0",
+    "chgnet": "0.4.2",
+    "pymatgen": "2026.9.24",
+    "scipy": "1.18.1"
+  },
+  "device": "cpu",
+  "threads": 2
+}

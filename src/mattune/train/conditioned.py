@@ -1,148 +1,173 @@
-"""Train the observed-density baseline using the published cell-first architecture."""
+"""Fit the remaining-mass network and then weight chemical decisions."""
 import argparse
 from dataclasses import asdict
-import hashlib
-import json
+from hashlib import sha256
 import math
-import os
 from pathlib import Path
-import sys
-import time
 
 import numpy as np
 import torch
-from torch import nn
 
-from mattune.common.artifacts import file_sha256
-from mattune.crystal.model import CrystalDecoder, CrystalTrainConfig, GrammarMask
-from mattune.crystal.mp20 import CrystalVocab, ELEMENTS, load_split
+from mattune.crystal.model import CrystalTrainConfig, GrammarMask
+from mattune.crystal.mp20 import CrystalVocab, DATA, ELEMENTS, load_split
 from mattune.crystal.sampling import pad_batch
+from mattune.provenance import provenance
+from mattune.train.decoder import CountResidual, RemainingMass, digest, eligible, states
+
+TRAIN_SHA = "133bab58dba02d316f9f91174839f17802dce648be4e8659d1a42b32b97fa01d"
+TOKEN_SHA = "5414c6720dd251272a46934297bb0e5a33ffedb4bfa29ec52c13e4061451490f"
 
 
-class DensityDecoder(CrystalDecoder):
-    """Add one continuous, standardized density embedding to the BOS token."""
-    def __init__(self, vocab, max_len, cfg, mean, sd):
-        super().__init__(vocab, max_len, cfg)
-        self.density_embedding = nn.Linear(1, cfg.d_model, bias=False)
-        self.register_buffer("density_mean", torch.tensor(float(mean)))
-        self.register_buffer("density_sd", torch.tensor(float(sd)))
-        self.request = None
-
-    def forward(self, x, density=None):
-        if density is None:
-            if self.request is None:
-                raise ValueError("An explicit density request is required.")
-            density = torch.full((x.shape[0],), self.request, device=x.device, dtype=torch.float32)
-        h = self.tok(x) + self.pos(torch.arange(x.shape[1], device=x.device))
-        feature = ((density - self.density_mean) / self.density_sd).reshape(-1, 1)
-        first = h[:, :1] + self.density_embedding(feature).unsqueeze(1)
-        h = torch.cat((first, h[:, 1:]), dim=1)
-        causal = nn.Transformer.generate_square_subsequent_mask(x.shape[1], device=x.device)
-        return self.head(self.blocks(h, mask=causal, is_causal=True))
+def training_rows():
+    if digest(DATA / "mp20_train.csv") != TRAIN_SHA:
+        raise ValueError("Expected the canonical MP-20 training CSV")
+    rows = load_split("train")
+    if len(rows) != 26910:
+        raise ValueError("Unexpected number of preprocessed training rows")
+    return rows
 
 
-def load_conditioned(path, device):
-    ck = torch.load(path, map_location="cpu", weights_only=True)
-    cfg = CrystalTrainConfig(**ck["train_config"])
-    if cfg.arm != "density_conditioned" or ck["step"] != cfg.steps:
-        raise ValueError("Expected completed observed-density checkpoint")
-    vocab = CrystalVocab(ck["elements"], order=ck["vocab_order"])
-    assert vocab.configuration() == ck["tokenizer"]
-    model = DensityDecoder(len(vocab), ck["max_len"] + 2, cfg, ck["mean"], ck["sd"]).to(device)
-    model.load_state_dict(ck["state_dict"])
-    model.eval()
-    ck["checkpoint_sha256"] = file_sha256(path)
-    return model, ck
+def weights(v,targets,valid,positive):
+    g = GrammarMask(v)
+    identity = g.el[targets] & valid
+    # The first element is mandatory. Later elements contribute a continue decision.
+    ratio = (g.cnt[targets] | (targets==v.index["<END_COMP>"]) | identity) & valid
+    ratio[:,9] = False
+    scales = []
+    for family in (identity,ratio):
+        scales.append(float(family.sum()/(family & positive[:,None]).sum()))
+    a = identity * (positive[:,None]*scales[0]-1)
+    b = ratio * (positive[:,None]*scales[1]-1)
+    w = np.stack([a,b,identity],axis=-1).astype("float32")
+    w[:,1:7,1] = (positive*len(positive)/positive.sum()-1)[:,None]
+    return w
 
 
-def main(args):
-    cfg = CrystalTrainConfig(arm="density_conditioned", seed=args.seed, steps=args.steps)
-    device = torch.device(args.device)
-    data = load_split("train")
-    vocab = CrystalVocab(ELEMENTS, order=cfg.order)
-    grammar = GrammarMask(vocab, order=cfg.order)
-    encoded = [vocab.encode(c) for c in data]
-    labels = np.array([vocab.decode_density(s) for s in encoded], dtype=np.float32)
-    assert np.isfinite(labels).all() and np.all(labels > 0)
+def objective(logits,targets,w,first,last):
+    logp = logits.log_softmax(-1)
+    nll = -logp.gather(-1,targets.unsqueeze(-1)).squeeze(-1).clamp_min(math.log(1e-30))
+    # Condition the identity on continuation without assigning a stop penalty to it.
+    is_element = w[:,:,2].bool()
+    scores = torch.where(is_element[:,:,None],logits[:,:,first:last],0.)
+    idx = (targets-first).clamp(0,last-first-1)
+    identity = -scores.log_softmax(-1).gather(-1,idx.unsqueeze(-1)).squeeze(-1)
+    identity = torch.where(is_element,identity,0.)
+    ratio = nll-identity
+    return (nll+w[:,:,0]*identity+w[:,:,1]*ratio).mean()
+
+
+def prepare(vocab, rows, batch):
+    encoded = [vocab.encode(row) for row in rows]
+    labels = np.array([vocab.decode_density(seq) for seq in encoded], dtype=np.float32)
     tokens = pad_batch(encoded, vocab.index["<EOS>"])
-    # Precompute the teacher-forcing masks. Pack bits so all examples fit in memory.
-    arrays = []
-    masked_target_count = 0
-    for start in range(0, len(data), 128):
-        x = tokens[start:start + 128]
-        masks = grammar.masks_for(x)[:, 1:]
-        supported = np.take_along_axis(masks, x[:, 1:, None], axis=-1)
-        masked_target_count += int((~supported).sum())
-        arrays.append(np.packbits(masks, axis=-1))
-    packed = np.concatenate(arrays)
-    del arrays
-    mean = float(labels.mean())
-    sd = float(labels.std())
-    torch.manual_seed(cfg.seed)
-    rng = np.random.default_rng(cfg.seed)
-    model = DensityDecoder(len(vocab), tokens.shape[1]+2, cfg, mean, sd).to(device)
-    opt = torch.optim.AdamW(model.parameters(), lr=cfg.lr)
-    sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda n: min(1., (n+1)/cfg.warmup))
-    common = {"train_config": asdict(cfg), "mean": mean, "sd": sd,
-              "max_len": tokens.shape[1], "tokenizer": vocab.configuration(), "vocab_order": cfg.order,
-              "elements": list(ELEMENTS), "parameters": sum(p.numel() for p in model.parameters()),
-              "n_train": len(data), "grammar_masked_training_targets": masked_target_count,
-              "train_input_sha256": hashlib.sha256(tokens.tobytes()+labels.tobytes()).hexdigest()}
-    dest = args.out.resolve()
-    dest.parent.mkdir(exist_ok=True, parents=True)
-    resume = dest.with_suffix(".resume.pt")
-    if dest.exists():
-        raise FileExistsError(dest)
-    step = 0
-    if resume.exists():
-        prev = torch.load(resume, map_location="cpu", weights_only=True)
-        if prev["train_config"] != asdict(cfg) or prev["train_input_sha256"] != common["train_input_sha256"]:
-            raise ValueError("Resume file has different training inputs or settings")
-        model.load_state_dict(prev["state_dict"])
-        opt.load_state_dict(prev["optimizer"])
-        sched.load_state_dict(prev["scheduler"])
-        rng.bit_generator.state = json.loads(prev["rng"])
-        step = prev["step"]
-    start_time = time.monotonic()
-    print("training", json.dumps({**asdict(cfg),"n_train":len(data),"device":str(device),"start_step":step}),flush=True)
-    for i in range(step+1, cfg.steps+1):
-        idx = rng.integers(0,len(data),cfg.batch)
-        x = torch.from_numpy(tokens[idx]).to(device)
-        d = torch.from_numpy(labels[idx]).to(device)
-        allowed = np.unpackbits(packed[idx], axis=-1, count=len(vocab)).view(np.bool_)
-        logits = model(x[:, :-1], d).masked_fill(~torch.from_numpy(allowed).to(device),float("-inf"))
-        # As in the projected objective, a grammar-excluded target has a finite
-        # constant loss and zero gradient. Keep its example in the training split.
-        target_logp = logits.log_softmax(dim=-1).gather(-1, x[:, 1:, None])
-        loss = -target_logp.clamp_min(math.log(1e-30)).mean()
-        opt.zero_grad(set_to_none=True)
+    if sha256(tokens.tobytes()+labels.tobytes()).hexdigest() != TOKEN_SHA:
+        raise ValueError("Training tokens or encoded densities do not match MP-20")
+    grammar = GrammarMask(vocab)
+    masks, valid = [], []
+    for i in range(0, len(tokens), batch):
+        part = tokens[i:i+batch]
+        allowed = grammar.masks_for(part)[:,1:]
+        valid.append(np.take_along_axis(allowed,part[:,1:,None],axis=-1).squeeze(-1))
+        masks.append(np.packbits(allowed,axis=-1))
+    valid = np.concatenate(valid)
+    charges = states()
+    positive = np.array([eligible(r.formula, charges) for r in rows])
+    if positive.sum() != 6307 or (~valid).sum() != 1:
+        raise ValueError("Unexpected chemical weighting or grammar masks")
+    w = weights(vocab,tokens[:,1:],valid,positive)
+    return tokens, labels, np.concatenate(masks), w
+
+
+def optimize(model, cfg, device, arrays, prefix, channels=None):
+    tokens, labels, packed, w = arrays
+    vocab = model.vocab if channels is None else model.base.vocab
+    model.train().to(device)
+    if channels is None:
+        rng = np.random.default_rng(cfg.seed)
+        steps, warmup = cfg.steps, cfg.warmup
+        optimizer = torch.optim.AdamW(model.parameters(),lr=cfg.lr)
+    else:
+        rng = np.random.default_rng([927210,cfg.seed])
+        steps, warmup = 800, 40
+        optimizer = torch.optim.AdamW([{"params":model.base.parameters(),"lr":6e-5},
+                                       {"params":[model.weight],"lr":.01}])
+    scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer,lambda i:min(1.,(i+1)/warmup))
+    history = []
+    for step in range(1,steps+1):
+        idx = rng.integers(0,len(tokens),cfg.batch)
+        x, d, p = [torch.from_numpy(a[idx]).to(device) for a in (tokens,labels,prefix)]
+        allowed = np.unpackbits(packed[idx],axis=-1,count=len(vocab)).view(np.bool_)
+        mask = torch.from_numpy(allowed).to(device)
+        if channels is None:
+            logits = model(x[:,:-1],d,p).masked_fill(~mask,-torch.inf)
+            logp = logits.log_softmax(-1).gather(-1,x[:,1:,None])
+            loss = -logp.clamp_min(math.log(1e-30)).mean()
+        else:
+            features = torch.from_numpy(channels[idx]).to(device)
+            logits = model(x[:,:-1],d,p,features).masked_fill(~mask,-torch.inf)
+            loss = objective(logits,x[:,1:],torch.from_numpy(w[idx]).to(device),
+                             vocab.index["el:H"],vocab.index["cnt:1"])
+        optimizer.zero_grad(set_to_none=True)
         loss.backward()
         norm = torch.nn.utils.clip_grad_norm_(model.parameters(),1.)
-        if not torch.isfinite(loss).item() or not torch.isfinite(norm).item():
-            raise ValueError(f"Nonfinite training at step {i}")
-        opt.step()
-        sched.step()
-        if i == step+1 or i % 100 == 0 or i == cfg.steps:
-            print(i, "loss", round(loss.item(),6), "elapsed", round(time.monotonic()-start_time,1),flush=True)
-        if i % 250 == 0 or i == cfg.steps:
-            record = {**common,"state_dict":{k:v.cpu() for k,v in model.state_dict().items()},
-                      "step":i,"last_loss":loss.item()}
-            path = dest if i == cfg.steps else resume
-            if path == resume:
-                record.update(optimizer=opt.state_dict(), scheduler=sched.state_dict(), rng=json.dumps(rng.bit_generator.state))
-            tmp = path.with_suffix(".writing")
-            torch.save(record,tmp)
-            os.replace(tmp,path)
-    print("completed",dest,flush=True)
+        if not (math.isfinite(loss.item()) and math.isfinite(norm.item())):
+            raise ValueError(f"Nonfinite loss or gradient at step {step}")
+        optimizer.step()
+        scheduler.step()
+        if step in (1,10) or step%100 == 0:
+            history.append(dict(step=step,loss=loss.item(),grad_norm=norm.item()))
+            print(history[-1],flush=True)
+    return history
+
+
+def train(seed,device,path):
+    if path.exists():
+        raise FileExistsError(path)
+    meta = provenance()
+    torch.set_num_threads(4)
+    cfg = CrystalTrainConfig(seed=seed)
+    v = CrystalVocab(ELEMENTS)
+    arrays = prepare(v,training_rows(),cfg.batch)
+    x,d = arrays[:2]
+    torch.manual_seed(seed)
+    base = RemainingMass(v,x.shape[1]+2,cfg,float(d.mean()),float(d.std()))
+    prefix = base.feature(x[:,:-1],d)
+    first = optimize(base,cfg,device,arrays,prefix)
+    model = CountResidual(base.cpu())
+    channels = model.channels(x[:,:-1],d)
+    second = optimize(model,cfg,device,arrays,prefix,channels)
+    record = dict(meta,train_config=asdict(cfg),train_sha256=TRAIN_SHA,tokens_sha256=TOKEN_SHA,
+                  tokenizer=v.configuration(),max_len=x.shape[1],mean=float(d.mean()),sd=float(d.std()),
+                  device=device,torch=str(torch.__version__),history=[first,second],
+                  state=model.cpu().state_dict())
+    path.parent.mkdir(parents=True,exist_ok=True)
+    with path.open("xb") as stream:
+        torch.save(record,stream)
+
+
+def load_network(path):
+    record = torch.load(path,map_location="cpu",weights_only=True)
+    cfg = CrystalTrainConfig(**record["train_config"])
+    vocab = CrystalVocab(ELEMENTS)
+    if (record["train_sha256"] != TRAIN_SHA or record["tokens_sha256"] != TOKEN_SHA or record["tokenizer"] != vocab.configuration()
+        or [stage[-1]["step"] for stage in record["history"]] != [6000,800]):
+        raise ValueError("Expected a completed two-stage MatTune checkpoint")
+    base = RemainingMass(vocab,record["max_len"]+2,cfg,record["mean"],record["sd"])
+    model = CountResidual(base)
+    model.load_state_dict(record["state"])
+    if not all(torch.isfinite(p).all() for p in model.parameters()):
+        raise ValueError("Nonfinite MatTune weights")
+    return model.eval(), cfg
 
 
 def cli():
-    parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--seed",type=int,required=True,choices=[0,1,2])
-    parser.add_argument("--steps",type=int,default=6000)
-    parser.add_argument("--device",choices=["cpu","mps","cuda"],required=True)
-    parser.add_argument("--out",type=Path,required=True)
-    main(parser.parse_args())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--seed", type=int, default=0, choices=(0,1,2))
+    parser.add_argument("--steps", type=int, default=6000, choices=(6000,), help="Initial stage only")
+    parser.add_argument("--device", choices=("mps","cuda","cpu"), default="cpu")
+    parser.add_argument("--out", type=Path, required=True)
+    args = parser.parse_args()
+    train(args.seed,args.device,args.out)
 
 
 if __name__ == "__main__":

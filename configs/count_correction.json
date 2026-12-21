@@ -1,33 +1,10 @@
 {
-  "training_seeds": [
-    0,
-    1,
-    2
-  ],
-  "targets": [
-    1.5,
-    2,
-    3,
-    5,
-    6.317,
-    8,
-    10,
-    13,
-    16,
-    20
-  ],
-  "attempts": 4096,
-  "sampling_seed": 929181,
-  "density_relative_tolerance": 0.1,
-  "single_deltas": [
-    -2,
-    -1,
-    1,
-    2
-  ],
+  "relative_tolerance": 0.1,
+  "density_improvement_min_g_cm3": 1e-12,
+  "single_deltas": [-2, -1, 1, 2],
   "pair_total_absolute_delta_max": 3,
-  "max_atoms": 20,
-  "shortlist_budget": 64,
-  "selection_budget": 16,
-  "ceiling": 3
+  "minimum_count": 1,
+  "packing_window_angstrom3_per_atom": [8.919033410425, 46.301696929933335],
+  "batch_size": 64,
+  "best_of": 16
 }

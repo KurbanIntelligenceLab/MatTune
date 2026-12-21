@@ -1,0 +1,87 @@
+{
+  "MatTune maximin": {
+    "slots": 36,
+    "geometry": 36,
+    "converged": 34,
+    "in_band": 19,
+    "by_target": [
+      7,
+      7,
+      4
+    ],
+    "by_seed": [
+      8,
+      5,
+      5
+    ],
+    "retained": 18
+  },
+  "CrystaLLM-π maximin": {
+    "slots": 36,
+    "geometry": 36,
+    "converged": 32,
+    "in_band": 26,
+    "by_target": [
+      7,
+      8,
+      8
+    ],
+    "by_seed": [
+      5,
+      9,
+      9
+    ],
+    "retained": 23
+  },
+  "CrystaLLM-π native": {
+    "slots": 36,
+    "geometry": 36,
+    "converged": 36,
+    "in_band": 36,
+    "by_target": [
+      12,
+      12,
+      12
+    ],
+    "by_seed": [
+      12,
+      12,
+      12
+    ],
+    "retained": 36
+  },
+  "MatTune transfer": {
+    "slots": 36,
+    "geometry": 36,
+    "converged": 34,
+    "in_band": 21,
+    "by_target": [
+      8,
+      7,
+      5
+    ],
+    "by_seed": [
+      9,
+      6,
+      5
+    ],
+    "retained": 20
+  },
+  "CrystaLLM-π transfer": {
+    "slots": 36,
+    "geometry": 36,
+    "converged": 33,
+    "in_band": 30,
+    "by_target": [
+      9,
+      9,
+      9
+    ],
+    "by_seed": [
+      6,
+      11,
+      10
+    ],
+    "retained": 27
+  }
+}
