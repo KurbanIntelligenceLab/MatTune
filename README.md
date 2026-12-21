@@ -1,12 +1,17 @@
-# MatTune
+# Reusable density control for inverse materials design with autoregressive models
 
-**Density-targeted composition and cell generation with autoregressive models**
+**Can Polat<sup>1</sup>, Mustafa Kurban<sup>2,3,&#42;</sup>, Erchin Serpedin<sup>1</sup> and Hasan Kurban<sup>4,&#42;</sup>**
 
-Can Polat, Mustafa Kurban, Erchin Serpedin and Hasan Kurban
+<sup>1</sup> Department of Computer and Electrical Engineering, Texas A&M University, College Station, TX, USA<br>
+<sup>2</sup> Department of Electrical and Computer Engineering, Texas A&M University at Qatar, Doha, Qatar<br>
+<sup>3</sup> Department of Prosthetics and Orthotics, Ankara University, Ankara, Turkey<br>
+<sup>4</sup> College of Science and Engineering, Hamad Bin Khalifa University, Doha, Qatar
 
-MatTune generates a unit cell and an integer chemical formula for a requested density. Once the cell fixes the volume, the model can track how much mass remains to reach the target. It uses that information, charge balance and a calibrated volume estimate to guide sampling.
+<sup>&#42;</sup> Corresponding authors — Mustafa Kurban (<kurbanm@ankara.edu.tr>) and Hasan Kurban (<hkurban@hbku.edu.qa>)
 
-An optional search changes one or two atom counts while preserving the cell and element identities. It leaves qualifying proposals untouched and returns at most one candidate per draw. Each candidate still needs atomic placement and structural assessment.
+## Abstract
+
+Materials screening requires several chemically distinct candidates that meet a design requirement, so that further calculations can assess their suitability for an application. We introduce MatTune, which combines a density-conditioned autoregressive generator guided by remaining mass and charge balance with optional bounded changes to integer atom counts. At fixed cell volume, these changes have a calculable effect on density, allowing the method to retain qualifying proposals and correct others while checking charge balance, electronegativity ordering and volume per atom. Before count correction, MatTune supplied 37.46 distinct screened formulas per 64 attempts across ten requested densities, compared with 19.13 from a density-conditioned autoregressive baseline. Applying the same correction to both generators increased these yields to 42.53 and 32.47, respectively. Allowing paired count changes increased shortlist yield by 4.16% for MatTune over single-count correction while improving density accuracy. These results show how bounded composition changes can turn generated proposals into a larger set of targeted, chemically screened options for structural assessment.
 
 ## Verify the results
 
