@@ -1,8 +1,9 @@
 {
-  "training_seeds": [
-    0,
-    1,
-    2
+  "settings": [
+    "control",
+    "precision",
+    "unscaled",
+    "calibrated"
   ],
   "targets": [
     1.5,
@@ -16,10 +17,13 @@
     16,
     20
   ],
-  "attempts": 4096,
-  "batch_size": 64,
-  "training_steps": 6000,
-  "confirmation_sampling_seed": 77401,
-  "development_sampling_seed": 22201,
-  "frozen_protocol_sha256": "3c4aa60bed80c75e116648792eaf34c7d0fd11354047c8de8890ee6b68e10076"
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "attempts": 256,
+  "batch": 64,
+  "stream": 927181,
+  "threads": 4
 }

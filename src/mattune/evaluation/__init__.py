@@ -1,1 +1,1 @@
-"""Numerical summaries, integrity checks and scientific evaluation."""
+"""Recompute reported outcomes from the released records."""

@@ -11,7 +11,6 @@ from mattune.crystal.mp20 import CrystalVocab
 
 @dataclass
 class CrystalTrainConfig:
-    arm: str = "mask_only"
     d_model: int = 256
     n_layer: int = 6
     n_head: int = 8
@@ -20,15 +19,8 @@ class CrystalTrainConfig:
     lr: float = 3e-4
     warmup: int = 300
     seed: int = 0
-    eval_every: int = 1000
-    n_eval_samples: int = 4096
     density_target: float = 5.0
-    train_limit: int | None = None
     order: str = "cell_first"
-    expected_atoms: float = 10.4
-    channel: str = "static"
-    filter_tol: float = 0.5
-    valence_target: float = 0.48
 
 
 class CrystalDecoder(nn.Module):
@@ -42,16 +34,11 @@ class CrystalDecoder(nn.Module):
         self.blocks = nn.TransformerEncoder(layer, cfg.n_layer)
         self.head = nn.Linear(cfg.d_model, vocab)
 
-    def forward(self, x):
-        T = x.shape[1]
-        h = self.tok(x) + self.pos(torch.arange(T, device=x.device))
-        m = nn.Transformer.generate_square_subsequent_mask(T, device=x.device)
-        return self.head(self.blocks(h, mask=m, is_causal=True))
-
-
 class GrammarMask:
     def __init__(self, V: CrystalVocab, max_elements: int = 6, order: str = "cell_first"):
         self.V = V
+        if order != "cell_first":
+            raise ValueError(order)
         self.order = order
         self.max_elements = max_elements
         self.el = np.array([t.startswith("el:") for t in V.tokens])
@@ -77,7 +64,7 @@ class GrammarMask:
                     elif tok.startswith("cnt:"):
                         n_el += 1; state = "want_el"
                     elif tok == "<END_COMP>":
-                        state = "eos" if self.order == "cell_first" else "want_cell"
+                        state = "eos"
                     elif tok == "<CELL>":
                         state = "want_len"
                     elif tok.startswith("len:"):
@@ -85,10 +72,10 @@ class GrammarMask:
                     elif tok.startswith("ang:"):
                         n_ang += 1; state = "want_ang" if n_ang < 3 else "want_end_cell"
                     elif tok == "<END_CELL>":
-                        state = "want_comp" if self.order == "cell_first" else "eos"
+                        state = "want_comp"
                 m = out[r, t]
                 if state == "bos":
-                    m[self.i["<CELL>" if self.order == "cell_first" else "<COMP>"]] = True
+                    m[self.i["<CELL>"]] = True
                 elif state == "want_el":
                     m[self.el] = True
                     for e in seen:
@@ -100,8 +87,6 @@ class GrammarMask:
                         m[self.i["<END_COMP>"]] = True
                 elif state == "want_cnt":
                     m[self.cnt] = True
-                elif state == "want_cell":
-                    m[self.i["<CELL>"]] = True
                 elif state == "want_comp":
                     m[self.i["<COMP>"]] = True
                 elif state == "want_len":

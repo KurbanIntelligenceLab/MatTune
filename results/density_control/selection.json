@@ -1,0 +1,250 @@
+{
+  "protocol": {
+    "settings": [
+      "control",
+      "precision",
+      "unscaled",
+      "calibrated"
+    ],
+    "targets": [
+      1.5,
+      2,
+      3,
+      5,
+      6.317,
+      8,
+      10,
+      13,
+      16,
+      20
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "attempts": 256,
+    "batch": 64,
+    "stream": 927181,
+    "threads": 4
+  },
+  "summaries": {
+    "control": {
+      "low": [
+        {
+          "strict_fraction": 0.517578125,
+          "common_per64": 29.0625,
+          "single_mae": 0.12889716602105838,
+          "best16": 0.005166920663508767,
+          "band_fraction": 0.857421875,
+          "paired_common_per64": 33.125
+        },
+        {
+          "strict_fraction": 0.5,
+          "common_per64": 28.8125,
+          "single_mae": 0.11263063142232187,
+          "best16": 0.0041587232724006225,
+          "band_fraction": 0.892578125,
+          "paired_common_per64": 31.875
+        },
+        {
+          "strict_fraction": 0.5244140625,
+          "common_per64": 30.1875,
+          "single_mae": 0.10920863314019034,
+          "best16": 0.0038071805745724975,
+          "band_fraction": 0.89453125,
+          "paired_common_per64": 33.0625
+        }
+      ],
+      "all": [
+        {
+          "strict_fraction": 0.34921875,
+          "common_per64": 20.1,
+          "single_mae": 0.44113051850270957,
+          "best16": 0.0160451374492468,
+          "band_fraction": 0.858984375,
+          "paired_common_per64": 21.975
+        },
+        {
+          "strict_fraction": 0.325,
+          "common_per64": 18.9,
+          "single_mae": 0.39142172157592414,
+          "best16": 0.016614574135993362,
+          "band_fraction": 0.886328125,
+          "paired_common_per64": 20.425
+        },
+        {
+          "strict_fraction": 0.339453125,
+          "common_per64": 19.725,
+          "single_mae": 0.430498990381597,
+          "best16": 0.01340963079094071,
+          "band_fraction": 0.883984375,
+          "paired_common_per64": 21.35
+        }
+      ]
+    },
+    "precision": {
+      "low": [
+        {
+          "strict_fraction": 0.6171875,
+          "common_per64": 35.0625,
+          "single_mae": 0.10387854907926798,
+          "best16": 0.0036959763701295695,
+          "band_fraction": 0.8876953125,
+          "paired_common_per64": 37.9375
+        },
+        {
+          "strict_fraction": 0.625,
+          "common_per64": 35.8125,
+          "single_mae": 0.09501530572061073,
+          "best16": 0.0038938399280815696,
+          "band_fraction": 0.908203125,
+          "paired_common_per64": 38.3125
+        },
+        {
+          "strict_fraction": 0.63671875,
+          "common_per64": 37.5,
+          "single_mae": 0.09024272605395303,
+          "best16": 0.003781854618955617,
+          "band_fraction": 0.91015625,
+          "paired_common_per64": 39.5
+        }
+      ],
+      "all": [
+        {
+          "strict_fraction": 0.412890625,
+          "common_per64": 24.025,
+          "single_mae": 0.4178540009293197,
+          "best16": 0.015184455345800856,
+          "band_fraction": 0.877734375,
+          "paired_common_per64": 25.35
+        },
+        {
+          "strict_fraction": 0.417578125,
+          "common_per64": 24.4,
+          "single_mae": 0.3775210631393278,
+          "best16": 0.015392974227469887,
+          "band_fraction": 0.894921875,
+          "paired_common_per64": 25.675
+        },
+        {
+          "strict_fraction": 0.41796875,
+          "common_per64": 24.95,
+          "single_mae": 0.4060051304096979,
+          "best16": 0.013214846432816554,
+          "band_fraction": 0.897265625,
+          "paired_common_per64": 26.15
+        }
+      ]
+    },
+    "unscaled": {
+      "low": [
+        {
+          "strict_fraction": 0.6083984375,
+          "common_per64": 34.75,
+          "single_mae": 0.11034887236209132,
+          "best16": 0.003767204735192018,
+          "band_fraction": 0.876953125,
+          "paired_common_per64": 37.75
+        },
+        {
+          "strict_fraction": 0.6103515625,
+          "common_per64": 35.25,
+          "single_mae": 0.09989613821839977,
+          "best16": 0.003974191871417378,
+          "band_fraction": 0.904296875,
+          "paired_common_per64": 37.6875
+        },
+        {
+          "strict_fraction": 0.623046875,
+          "common_per64": 36.3125,
+          "single_mae": 0.09719823963884323,
+          "best16": 0.0035415190934792347,
+          "band_fraction": 0.9033203125,
+          "paired_common_per64": 38.8125
+        }
+      ],
+      "all": [
+        {
+          "strict_fraction": 0.40625,
+          "common_per64": 23.75,
+          "single_mae": 0.4273167232537646,
+          "best16": 0.014347722245966433,
+          "band_fraction": 0.869921875,
+          "paired_common_per64": 25.2
+        },
+        {
+          "strict_fraction": 0.40546875,
+          "common_per64": 23.675,
+          "single_mae": 0.3862801359840509,
+          "best16": 0.01668370248630283,
+          "band_fraction": 0.891796875,
+          "paired_common_per64": 24.975
+        },
+        {
+          "strict_fraction": 0.403515625,
+          "common_per64": 23.875,
+          "single_mae": 0.4096773284601976,
+          "best16": 0.012431696178410213,
+          "band_fraction": 0.894140625,
+          "paired_common_per64": 25.25
+        }
+      ]
+    },
+    "calibrated": {
+      "low": [
+        {
+          "strict_fraction": 0.6025390625,
+          "common_per64": 34.4375,
+          "single_mae": 0.11060247727901548,
+          "best16": 0.0037863142587493473,
+          "band_fraction": 0.876953125,
+          "paired_common_per64": 37.375
+        },
+        {
+          "strict_fraction": 0.6064453125,
+          "common_per64": 34.875,
+          "single_mae": 0.09948090988869435,
+          "best16": 0.004344920790829699,
+          "band_fraction": 0.9052734375,
+          "paired_common_per64": 37.3125
+        },
+        {
+          "strict_fraction": 0.630859375,
+          "common_per64": 36.9375,
+          "single_mae": 0.09676433307232739,
+          "best16": 0.003460747066109108,
+          "band_fraction": 0.904296875,
+          "paired_common_per64": 39.4375
+        }
+      ],
+      "all": [
+        {
+          "strict_fraction": 0.402734375,
+          "common_per64": 23.525,
+          "single_mae": 0.42788597367533804,
+          "best16": 0.014532519772248606,
+          "band_fraction": 0.869921875,
+          "paired_common_per64": 24.95
+        },
+        {
+          "strict_fraction": 0.40234375,
+          "common_per64": 23.45,
+          "single_mae": 0.385869319910518,
+          "best16": 0.017385634981357142,
+          "band_fraction": 0.892578125,
+          "paired_common_per64": 24.75
+        },
+        {
+          "strict_fraction": 0.404296875,
+          "common_per64": 23.925,
+          "single_mae": 0.4112642184712698,
+          "best16": 0.01243025759687061,
+          "band_fraction": 0.89375,
+          "paired_common_per64": 25.35
+        }
+      ]
+    }
+  },
+  "selected": "calibrated"
+}

@@ -1,0 +1,684 @@
+{
+  "sources": {
+    "component_audit": {
+      "sha256": "2d1998ca6f72d63e5cd6fa928809e1af534dc9f23f5354d041d6f62c4630fbf5",
+      "git_commit": "061c59bfb1a40697781c14c3160552c6e965db01"
+    },
+    "volume_guidance": {
+      "sha256": "c259a7f98df15bd5bc36f3ef7b6d9c395cb704c9f8bc14db06db1781cf36d357",
+      "git_commit": "fbbba1e3c7a508ead2661cbdbee04cc3724bbc43"
+    }
+  },
+  "summaries": {
+    "matched": {
+      "mean": {
+        "raw": {
+          "band_fraction": 0.430078125,
+          "single_mae": 1.3951072157766944,
+          "best16": 0.11167770243455558,
+          "distinct_per64": 11.1,
+          "common_per64": 4.875,
+          "strict_fraction": 0.17994791666666668
+        },
+        "single": {
+          "band_fraction": 0.5949218749999999,
+          "single_mae": 1.1431973621097091,
+          "best16": 0.0757117989291528,
+          "distinct_per64": 22.633333333333333,
+          "common_per64": 7.35,
+          "strict_fraction": 0.165234375
+        },
+        "paired": {
+          "band_fraction": 0.6588541666666666,
+          "single_mae": 1.097754035291323,
+          "best16": 0.07061781170874329,
+          "distinct_per64": 27.341666666666665,
+          "common_per64": 8.7,
+          "strict_fraction": 0.168359375
+        }
+      },
+      "sd": {
+        "raw": {
+          "band_fraction": 0.004349815908460931,
+          "single_mae": 0.06591152835638095,
+          "best16": 0.008695190866086033,
+          "distinct_per64": 0.06614378277661503,
+          "common_per64": 0.13919410907075078,
+          "strict_fraction": 0.01328890710643028
+        },
+        "single": {
+          "band_fraction": 0.0054267359333788415,
+          "single_mae": 0.08028618207344772,
+          "best16": 0.0018521068434998007,
+          "distinct_per64": 0.2696448281227241,
+          "common_per64": 0.17500000000000027,
+          "strict_fraction": 0.006430499075450912
+        },
+        "paired": {
+          "band_fraction": 0.00925487273120672,
+          "single_mae": 0.08118663501040949,
+          "best16": 0.001432518794044229,
+          "distinct_per64": 0.5735488935856592,
+          "common_per64": 0.3526683994916467,
+          "strict_fraction": 0.008830198871451032
+        }
+      },
+      "per_seed": {
+        "0": {
+          "raw": {
+            "band_fraction": 0.430859375,
+            "single_mae": 1.3881285754859847,
+            "best16": 0.10270655279121033,
+            "distinct_per64": 11.075,
+            "common_per64": 5.0,
+            "strict_fraction": 0.16640625
+          },
+          "single": {
+            "band_fraction": 0.5984375,
+            "single_mae": 1.1335047260600386,
+            "best16": 0.07388451970697872,
+            "distinct_per64": 22.75,
+            "common_per64": 7.35,
+            "strict_fraction": 0.1578125
+          },
+          "paired": {
+            "band_fraction": 0.653125,
+            "single_mae": 1.0997019836157216,
+            "best16": 0.0715109756190565,
+            "distinct_per64": 26.95,
+            "common_per64": 8.375,
+            "strict_fraction": 0.158203125
+          }
+        },
+        "1": {
+          "raw": {
+            "band_fraction": 0.433984375,
+            "single_mae": 1.3329626764816378,
+            "best16": 0.12006778743744118,
+            "distinct_per64": 11.175,
+            "common_per64": 4.9,
+            "strict_fraction": 0.19296875
+          },
+          "single": {
+            "band_fraction": 0.59765625,
+            "single_mae": 1.0681975115555997,
+            "best16": 0.07566310401269911,
+            "distinct_per64": 22.825,
+            "common_per64": 7.175,
+            "strict_fraction": 0.169140625
+          },
+          "paired": {
+            "band_fraction": 0.66953125,
+            "single_mae": 1.0156109547689602,
+            "best16": 0.06896549190178164,
+            "distinct_per64": 28.0,
+            "common_per64": 8.65,
+            "strict_fraction": 0.17265625
+          }
+        },
+        "2": {
+          "raw": {
+            "band_fraction": 0.425390625,
+            "single_mae": 1.4642303953624605,
+            "best16": 0.11225876707501524,
+            "distinct_per64": 11.05,
+            "common_per64": 4.725,
+            "strict_fraction": 0.18046875
+          },
+          "single": {
+            "band_fraction": 0.588671875,
+            "single_mae": 1.2278898487134893,
+            "best16": 0.07758777306778053,
+            "distinct_per64": 22.325,
+            "common_per64": 7.525,
+            "strict_fraction": 0.16875
+          },
+          "paired": {
+            "band_fraction": 0.65390625,
+            "single_mae": 1.1779491674892875,
+            "best16": 0.07137696760539172,
+            "distinct_per64": 27.075,
+            "common_per64": 9.075,
+            "strict_fraction": 0.17421875
+          }
+        }
+      }
+    },
+    "mass": {
+      "mean": {
+        "raw": {
+          "band_fraction": 0.8494791666666667,
+          "single_mae": 0.4358906830903267,
+          "best16": 0.019032810795916934,
+          "distinct_per64": 23.333333333333332,
+          "common_per64": 6.841666666666667,
+          "strict_fraction": 0.125390625
+        },
+        "single": {
+          "band_fraction": 0.8951822916666667,
+          "single_mae": 0.4011301676956767,
+          "best16": 0.017759441168678246,
+          "distinct_per64": 28.05,
+          "common_per64": 8.091666666666667,
+          "strict_fraction": 0.13424479166666667
+        },
+        "paired": {
+          "band_fraction": 0.9075520833333333,
+          "single_mae": 0.3899477424311543,
+          "best16": 0.016925288367098897,
+          "distinct_per64": 30.675,
+          "common_per64": 8.658333333333333,
+          "strict_fraction": 0.14010416666666667
+        }
+      },
+      "sd": {
+        "raw": {
+          "band_fraction": 0.028006296085750233,
+          "single_mae": 0.07064997042420045,
+          "best16": 0.0007104476711799365,
+          "distinct_per64": 0.6866282351704852,
+          "common_per64": 0.30855847635956013,
+          "strict_fraction": 0.0044021201834315
+        },
+        "single": {
+          "band_fraction": 0.019137967502590444,
+          "single_mae": 0.06167357189277557,
+          "best16": 0.00048461098156681205,
+          "distinct_per64": 0.5320949163448194,
+          "common_per64": 0.2696448281227241,
+          "strict_fraction": 0.004773516348912344
+        },
+        "paired": {
+          "band_fraction": 0.01648202984898122,
+          "single_mae": 0.05911796049663677,
+          "best16": 0.0007879957786996484,
+          "distinct_per64": 0.2610076627227644,
+          "common_per64": 0.2126225137028849,
+          "strict_fraction": 0.004527431940290036
+        }
+      },
+      "per_seed": {
+        "0": {
+          "raw": {
+            "band_fraction": 0.857421875,
+            "single_mae": 0.41730929533320177,
+            "best16": 0.018212665229648227,
+            "distinct_per64": 23.125,
+            "common_per64": 6.925,
+            "strict_fraction": 0.127734375
+          },
+          "single": {
+            "band_fraction": 0.899609375,
+            "single_mae": 0.38361441128215723,
+            "best16": 0.01721011903629283,
+            "distinct_per64": 27.575,
+            "common_per64": 7.975,
+            "strict_fraction": 0.133203125
+          },
+          "paired": {
+            "band_fraction": 0.912890625,
+            "single_mae": 0.36923843842320186,
+            "best16": 0.0161796798791408,
+            "distinct_per64": 30.55,
+            "common_per64": 8.65,
+            "strict_fraction": 0.139453125
+          }
+        },
+        "1": {
+          "raw": {
+            "band_fraction": 0.87265625,
+            "single_mae": 0.37638844606240046,
+            "best16": 0.019458909529329837,
+            "distinct_per64": 24.1,
+            "common_per64": 7.1,
+            "strict_fraction": 0.128125
+          },
+          "single": {
+            "band_fraction": 0.91171875,
+            "single_mae": 0.3501090514481966,
+            "best16": 0.018126469434724596,
+            "distinct_per64": 28.625,
+            "common_per64": 8.4,
+            "strict_fraction": 0.139453125
+          },
+          "paired": {
+            "band_fraction": 0.920703125,
+            "single_mae": 0.3439705490995518,
+            "best16": 0.016846441933826048,
+            "distinct_per64": 30.975,
+            "common_per64": 8.875,
+            "strict_fraction": 0.144921875
+          }
+        },
+        "2": {
+          "raw": {
+            "band_fraction": 0.818359375,
+            "single_mae": 0.5139743078753778,
+            "best16": 0.01942685762877274,
+            "distinct_per64": 22.775,
+            "common_per64": 6.5,
+            "strict_fraction": 0.1203125
+          },
+          "single": {
+            "band_fraction": 0.87421875,
+            "single_mae": 0.4696670403566764,
+            "best16": 0.017941735035017316,
+            "distinct_per64": 27.95,
+            "common_per64": 7.9,
+            "strict_fraction": 0.130078125
+          },
+          "paired": {
+            "band_fraction": 0.8890625,
+            "single_mae": 0.4566342397707092,
+            "best16": 0.01774974328832984,
+            "distinct_per64": 30.5,
+            "common_per64": 8.45,
+            "strict_fraction": 0.1359375
+          }
+        }
+      }
+    },
+    "original": {
+      "mean": {
+        "raw": {
+          "band_fraction": 0.42018229166666665,
+          "single_mae": 1.4110676436001535,
+          "best16": 0.12319393008024457,
+          "distinct_per64": 10.991666666666667,
+          "common_per64": 4.6,
+          "strict_fraction": 0.169140625
+        },
+        "single": {
+          "band_fraction": 0.598828125,
+          "single_mae": 1.1413289681536256,
+          "best16": 0.08763204400966072,
+          "distinct_per64": 23.466666666666665,
+          "common_per64": 7.358333333333333,
+          "strict_fraction": 0.16510416666666666
+        },
+        "paired": {
+          "band_fraction": 0.660546875,
+          "single_mae": 1.09592150486486,
+          "best16": 0.08315910543668169,
+          "distinct_per64": 27.966666666666665,
+          "common_per64": 8.808333333333334,
+          "strict_fraction": 0.169921875
+        }
+      },
+      "sd": {
+        "raw": {
+          "band_fraction": 0.0039127550003428945,
+          "single_mae": 0.02100319867962374,
+          "best16": 0.00914737630819458,
+          "distinct_per64": 0.3013856886670852,
+          "common_per64": 0.1639359631075501,
+          "strict_fraction": 0.00390625
+        },
+        "single": {
+          "band_fraction": 0.00390625,
+          "single_mae": 0.024958167023995725,
+          "best16": 0.006976384555410055,
+          "distinct_per64": 0.17017148213885225,
+          "common_per64": 0.24664414311581231,
+          "strict_fraction": 0.009122020775071342
+        },
+        "paired": {
+          "band_fraction": 0.004894517221149085,
+          "single_mae": 0.02639608180662804,
+          "best16": 0.0048743581281601766,
+          "distinct_per64": 0.0946484724300045,
+          "common_per64": 0.38917648096118734,
+          "strict_fraction": 0.009210801658243438
+        }
+      },
+      "per_seed": {
+        "0": {
+          "raw": {
+            "band_fraction": 0.419921875,
+            "single_mae": 1.429016273684641,
+            "best16": 0.12873486118467756,
+            "distinct_per64": 11.275,
+            "common_per64": 4.75,
+            "strict_fraction": 0.169140625
+          },
+          "single": {
+            "band_fraction": 0.594921875,
+            "single_mae": 1.157591582399684,
+            "best16": 0.09563263689186167,
+            "distinct_per64": 23.6,
+            "common_per64": 7.525,
+            "strict_fraction": 0.16328125
+          },
+          "paired": {
+            "band_fraction": 0.65546875,
+            "single_mae": 1.110594207705867,
+            "best16": 0.08868034884480303,
+            "distinct_per64": 28.075,
+            "common_per64": 8.85,
+            "strict_fraction": 0.167578125
+          }
+        },
+        "1": {
+          "raw": {
+            "band_fraction": 0.41640625,
+            "single_mae": 1.4162184608880302,
+            "best16": 0.12821115065393637,
+            "distinct_per64": 10.675,
+            "common_per64": 4.425,
+            "strict_fraction": 0.173046875
+          },
+          "single": {
+            "band_fraction": 0.598828125,
+            "single_mae": 1.1538024088963335,
+            "best16": 0.08281760592552723,
+            "distinct_per64": 23.525,
+            "common_per64": 7.475,
+            "strict_fraction": 0.175
+          },
+          "paired": {
+            "band_fraction": 0.6609375,
+            "single_mae": 1.1117214232008845,
+            "best16": 0.08134519941473933,
+            "distinct_per64": 27.925,
+            "common_per64": 9.175,
+            "strict_fraction": 0.180078125
+          }
+        },
+        "2": {
+          "raw": {
+            "band_fraction": 0.42421875,
+            "single_mae": 1.387968196227789,
+            "best16": 0.11263577840211976,
+            "distinct_per64": 11.025,
+            "common_per64": 4.625,
+            "strict_fraction": 0.165234375
+          },
+          "single": {
+            "band_fraction": 0.602734375,
+            "single_mae": 1.1125929131648595,
+            "best16": 0.08444588921159325,
+            "distinct_per64": 23.275,
+            "common_per64": 7.075,
+            "strict_fraction": 0.15703125
+          },
+          "paired": {
+            "band_fraction": 0.665234375,
+            "single_mae": 1.0654488836878286,
+            "best16": 0.07945176805050272,
+            "distinct_per64": 27.9,
+            "common_per64": 8.4,
+            "strict_fraction": 0.162109375
+          }
+        }
+      }
+    },
+    "pi": {
+      "mean": {
+        "raw": {
+          "band_fraction": 0.6536458333333334,
+          "single_mae": 0.6378691841031672,
+          "best16": 0.058286154524011556,
+          "distinct_per64": 15.575000000000001,
+          "common_per64": 7.141666666666667,
+          "strict_fraction": 0.21419270833333331
+        },
+        "single": {
+          "band_fraction": 0.753515625,
+          "single_mae": 0.558838332877573,
+          "best16": 0.04845246147837314,
+          "distinct_per64": 23.075,
+          "common_per64": 9.0,
+          "strict_fraction": 0.19283854166666667
+        },
+        "paired": {
+          "band_fraction": 0.8115885416666667,
+          "single_mae": 0.5296409761512397,
+          "best16": 0.04306370262777383,
+          "distinct_per64": 27.675,
+          "common_per64": 10.766666666666667,
+          "strict_fraction": 0.196484375
+        }
+      },
+      "sd": {
+        "raw": {
+          "band_fraction": 0.008614440055741164,
+          "single_mae": 0.005085265214500398,
+          "best16": 0.0055604226424693995,
+          "distinct_per64": 0.717199414389053,
+          "common_per64": 0.361708906903512,
+          "strict_fraction": 0.008605578980134535
+        },
+        "single": {
+          "band_fraction": 0.007106798983851642,
+          "single_mae": 0.004234340536593223,
+          "best16": 0.006431547997465904,
+          "distinct_per64": 0.5,
+          "common_per64": 0.21794494717703372,
+          "strict_fraction": 0.004692922211182315
+        },
+        "paired": {
+          "band_fraction": 0.005245634655855145,
+          "single_mae": 0.0038230476147558803,
+          "best16": 0.00447497605207615,
+          "distinct_per64": 0.3605551275464001,
+          "common_per64": 0.30242078852706716,
+          "strict_fraction": 0.005911228886883415
+        }
+      },
+      "per_seed": {
+        "0": {
+          "raw": {
+            "band_fraction": 0.6609375,
+            "single_mae": 0.632140001370495,
+            "best16": 0.05507000722895826,
+            "distinct_per64": 15.925,
+            "common_per64": 7.325,
+            "strict_fraction": 0.218359375
+          },
+          "single": {
+            "band_fraction": 0.76171875,
+            "single_mae": 0.5544308666223462,
+            "best16": 0.04362441866545075,
+            "distinct_per64": 23.575,
+            "common_per64": 9.15,
+            "strict_fraction": 0.19765625
+          },
+          "paired": {
+            "band_fraction": 0.817578125,
+            "single_mae": 0.5281154408654034,
+            "best16": 0.039306653600268186,
+            "distinct_per64": 27.975,
+            "common_per64": 11.0,
+            "strict_fraction": 0.201171875
+          }
+        },
+        "1": {
+          "raw": {
+            "band_fraction": 0.644140625,
+            "single_mae": 0.6418483476805089,
+            "best16": 0.05508168233848088,
+            "distinct_per64": 14.75,
+            "common_per64": 6.725,
+            "strict_fraction": 0.204296875
+          },
+          "single": {
+            "band_fraction": 0.74921875,
+            "single_mae": 0.5592089482548458,
+            "best16": 0.04597952968359034,
+            "distinct_per64": 22.575,
+            "common_per64": 8.75,
+            "strict_fraction": 0.18828125
+          },
+          "paired": {
+            "band_fraction": 0.809375,
+            "single_mae": 0.5268162307790676,
+            "best16": 0.041869956381918344,
+            "distinct_per64": 27.275,
+            "common_per64": 10.425,
+            "strict_fraction": 0.18984375
+          }
+        },
+        "2": {
+          "raw": {
+            "band_fraction": 0.655859375,
+            "single_mae": 0.6396192032584975,
+            "best16": 0.06470677400459553,
+            "distinct_per64": 16.05,
+            "common_per64": 7.375,
+            "strict_fraction": 0.219921875
+          },
+          "single": {
+            "band_fraction": 0.749609375,
+            "single_mae": 0.5628751837555271,
+            "best16": 0.05575343608607834,
+            "distinct_per64": 23.075,
+            "common_per64": 9.1,
+            "strict_fraction": 0.192578125
+          },
+          "paired": {
+            "band_fraction": 0.8078125,
+            "single_mae": 0.5339912568092481,
+            "best16": 0.04801449790113496,
+            "distinct_per64": 27.775,
+            "common_per64": 10.875,
+            "strict_fraction": 0.1984375
+          }
+        }
+      }
+    },
+    "calibrated": {
+      "mean": {
+        "raw": {
+          "band_fraction": 0.8854166666666666,
+          "single_mae": 0.4083398373523753,
+          "best16": 0.014782804116825452,
+          "distinct_per64": 34.25833333333333,
+          "common_per64": 23.633333333333333,
+          "strict_fraction": 0.403125
+        },
+        "single": {
+          "band_fraction": 0.915625,
+          "single_mae": 0.37843890138345326,
+          "best16": 0.014087765889627867,
+          "distinct_per64": 37.575,
+          "common_per64": 24.53333333333333,
+          "strict_fraction": 0.40859375
+        },
+        "paired": {
+          "band_fraction": 0.9276041666666667,
+          "single_mae": 0.36577088655744117,
+          "best16": 0.01358373637526064,
+          "distinct_per64": 39.425,
+          "common_per64": 25.016666666666666,
+          "strict_fraction": 0.4135416666666667
+        }
+      },
+      "sd": {
+        "raw": {
+          "band_fraction": 0.013431669641148839,
+          "single_mae": 0.02116043010183399,
+          "best16": 0.0024871515726881907,
+          "distinct_per64": 0.7272952174552886,
+          "common_per64": 0.2553592241007437,
+          "strict_fraction": 0.00103349660588461
+        },
+        "single": {
+          "band_fraction": 0.011501899894012063,
+          "single_mae": 0.018552043242647212,
+          "best16": 0.0022539340957485545,
+          "distinct_per64": 0.7327175444876409,
+          "common_per64": 0.4310839052125861,
+          "strict_fraction": 0.002949154076277638
+        },
+        "paired": {
+          "band_fraction": 0.010352176672031747,
+          "single_mae": 0.01984024684170147,
+          "best16": 0.002148091795169937,
+          "distinct_per64": 0.510514446416554,
+          "common_per64": 0.30550504633039016,
+          "strict_fraction": 0.0018460217290049358
+        }
+      },
+      "per_seed": {
+        "0": {
+          "raw": {
+            "band_fraction": 0.869921875,
+            "single_mae": 0.42788597367533804,
+            "best16": 0.014532519772248606,
+            "distinct_per64": 33.5,
+            "common_per64": 23.525,
+            "strict_fraction": 0.402734375
+          },
+          "single": {
+            "band_fraction": 0.90234375,
+            "single_mae": 0.39152054630401045,
+            "best16": 0.014301547067403516,
+            "distinct_per64": 37.0,
+            "common_per64": 24.45,
+            "strict_fraction": 0.408984375
+          },
+          "paired": {
+            "band_fraction": 0.916015625,
+            "single_mae": 0.3768301974674942,
+            "best16": 0.013709007594479317,
+            "distinct_per64": 39.025,
+            "common_per64": 24.95,
+            "strict_fraction": 0.412890625
+          }
+        },
+        "1": {
+          "raw": {
+            "band_fraction": 0.892578125,
+            "single_mae": 0.385869319910518,
+            "best16": 0.017385634981357142,
+            "distinct_per64": 34.325,
+            "common_per64": 23.45,
+            "strict_fraction": 0.40234375
+          },
+          "single": {
+            "band_fraction": 0.922265625,
+            "single_mae": 0.3572068831547426,
+            "best16": 0.01622719275693351,
+            "distinct_per64": 37.325,
+            "common_per64": 24.15,
+            "strict_fraction": 0.40546875
+          },
+          "paired": {
+            "band_fraction": 0.9359375,
+            "single_mae": 0.3428658425776728,
+            "best16": 0.01566645125023488,
+            "distinct_per64": 39.25,
+            "common_per64": 24.75,
+            "strict_fraction": 0.412109375
+          }
+        },
+        "2": {
+          "raw": {
+            "band_fraction": 0.89375,
+            "single_mae": 0.4112642184712698,
+            "best16": 0.01243025759687061,
+            "distinct_per64": 34.95,
+            "common_per64": 23.925,
+            "strict_fraction": 0.404296875
+          },
+          "single": {
+            "band_fraction": 0.922265625,
+            "single_mae": 0.3865892746916068,
+            "best16": 0.011734557844546573,
+            "distinct_per64": 38.4,
+            "common_per64": 25.0,
+            "strict_fraction": 0.411328125
+          },
+          "paired": {
+            "band_fraction": 0.930859375,
+            "single_mae": 0.37761661962715654,
+            "best16": 0.01137575028106772,
+            "distinct_per64": 40.0,
+            "common_per64": 25.35,
+            "strict_fraction": 0.415625
+          }
+        }
+      }
+    }
+  }
+}
