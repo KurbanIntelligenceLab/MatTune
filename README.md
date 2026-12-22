@@ -39,6 +39,10 @@ A formula counts once per batch if its density is within 10% of the request and 
 
 On a separate development panel, 18 of 36 unedited MatTune candidates and 23 of 36 CrystaLLM-π candidates retained the requested density after identical site placement and relaxation. All 36 CrystaLLM-π candidates passed with native coordinates. See the [structural analysis](docs/structure.md) for the convergence and geometry criteria.
 
+## Pretrained checkpoints
+
+Generate density-targeted proposals on CPU with the three MatTune checkpoints and shared guidance from [Hugging Face](https://huggingface.co/kurbanintelligencelab/MatTune). The [CPU quickstart](https://huggingface.co/kurbanintelligencelab/MatTune#cpu-quickstart) shows how to download seed 0 and generate 64 attempts at 3 g/cm³ without training or downloading MP-20.
+
 ## Train and generate
 
 Follow the [input instructions](docs/reproducibility.md#mp-20-inputs) to set `MATTUNE_DATA_DIR`. This example trains one model, fits the shared guidance and produces 64 proposals at 3 g/cm³. Choose a device available on your machine.
@@ -69,14 +73,14 @@ Local datasets, model checkpoints, fitted coefficients and new run outputs stay 
 
 ## Citation
 
-If you use this software, please cite MatTune:
+If you use MatTune, please cite the [arXiv preprint](https://arxiv.org/abs/2612.25489).
 
 ```bibtex
-@misc{mattune,
-  author = {Polat, Can and Kurban, Mustafa and Serpedin, Erchin and Kurban, Hasan},
-  title = {MatTune},
-  note = {Software, version 0.1.0},
-  url = {https://github.com/KurbanIntelligenceLab/MatTune}
+@article{polat2026reusable,
+  title={Reusable density control for inverse materials design with autoregressive models},
+  author={Polat, Can and Kurban, Mustafa and Serpedin, Erchin and Kurban, Hasan},
+  journal={arXiv preprint arXiv:2612.25489},
+  year={2026}
 }
 ```
 
