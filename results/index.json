@@ -22,5 +22,11 @@
     "configuration": "results/structural_relaxation/provenance.json",
     "runner": "experiments/structural_relaxation/run.py",
     "summary": "structural_relaxation/summary.json"
+  },
+  "development_comparison": {
+    "purpose": "Matched remaining-mass ablation and generator comparison on the development grid",
+    "configuration": "configs/density_control.json",
+    "runner": "experiments/density_control/development.py",
+    "summary": "development_comparison/summary.json"
   }
 }

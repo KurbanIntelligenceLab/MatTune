@@ -2,7 +2,7 @@
 
 **Can Polat<sup>1</sup>, Mustafa Kurban<sup>2,3,&#42;</sup>, Erchin Serpedin<sup>1</sup> and Hasan Kurban<sup>4,&#42;</sup>**
 
-<sup>1</sup> Department of Computer and Electrical Engineering, Texas A&M University, College Station, TX, USA<br>
+<sup>1</sup> Department of Electrical and Computer Engineering, Texas A&M University, College Station, TX, USA<br>
 <sup>2</sup> Department of Electrical and Computer Engineering, Texas A&M University at Qatar, Doha, Qatar<br>
 <sup>3</sup> Department of Prosthetics and Orthotics, Ankara University, Ankara, Turkey<br>
 <sup>4</sup> College of Science and Engineering, Hamad Bin Khalifa University, Doha, Qatar
@@ -20,10 +20,13 @@ Run from the repository root with Python 3.13 and [uv](https://docs.astral.sh/uv
 ```sh
 uv sync --locked --python 3.13 --extra crystal
 uv run --no-sync mattune verify --results results
+uv run --no-sync python -m experiments.density_control.development
 uv run --no-sync python -m pytest
 ```
 
 Verification runs locally using the supplied evidence. It checks the file inventory, repeats guidance selection, scores both generators before and after count correction, recomputes uncertainty and checks the structural endpoints. No model weights or MP-20 download are needed for this step.
+
+The development comparison command reproduces both panels of Supplementary Table S1 from [archived proposals](results/development_comparison/). Only the matched density-conditioned model and its remaining-mass variant isolate the effect of mass feedback. The validation results below use ten separate requests.
 
 ## Screened formulas per 64 attempts
 

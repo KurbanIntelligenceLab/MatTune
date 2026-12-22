@@ -1,7 +1,7 @@
 [project]
 name = "mattune"
 version = "0.1.0"
-description = "Reusable density control for inverse materials design with autoregressive models"
+description = "Reusable density control for inverse materials design with materials language models"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
