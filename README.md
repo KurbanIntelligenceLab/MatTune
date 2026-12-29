@@ -77,7 +77,7 @@ If you use MatTune, please cite the [arXiv preprint](https://arxiv.org/abs/2612.
 
 ```bibtex
 @article{polat2026reusable,
-  title={Reusable density control for inverse materials design with autoregressive models},
+  title={Reusable density control for inverse materials design with materials language models},
   author={Polat, Can and Kurban, Mustafa and Serpedin, Erchin and Kurban, Hasan},
   journal={arXiv preprint arXiv:2612.25489},
   year={2026}
